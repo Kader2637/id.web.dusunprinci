@@ -6,6 +6,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import { observeScrollReveal } from "@/lib/scrollReveal";
 import { galeriKategoriList, type GaleriItem, type GaleriKategori } from "@/data/galeri";
 
 gsap.registerPlugin(useGSAP);
@@ -21,30 +22,16 @@ export function GaleriClient({ items }: { items: GaleriItem[] }) {
       ? items
       : items.filter((item) => item.kategori === selectedCategory);
 
-  useGSAP(
-    () => {
-      const grid = gridRef.current;
-      if (!grid) return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-      const cards = grid.querySelectorAll<HTMLElement>("[data-galeri-card]");
-      if (!cards.length) return;
+    const cards = grid.querySelectorAll<HTMLElement>("[data-galeri-card]");
+    if (!cards.length) return;
 
-      gsap.fromTo(
-        cards,
-        { opacity: 0, y: 18, scale: 0.97 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.5,
-          stagger: 0.045,
-          ease: "power2.out",
-        }
-      );
-    },
-    { scope: gridRef, dependencies: [selectedCategory] }
-  );
+    const cleanups = Array.from(cards, observeScrollReveal);
+    return () => cleanups.forEach((cleanup) => cleanup());
+  }, [items, selectedCategory]);
 
   useEffect(() => {
     if (lightboxIndex === null) return;

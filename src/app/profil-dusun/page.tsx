@@ -1,297 +1,326 @@
 import Image from "next/image";
-import { Compass, MapPin, ShieldCheck, Users } from "lucide-react";
+import Link from "next/link";
+import { ArrowDown, ArrowUpRight, Compass, MapPin } from "lucide-react";
 import { profilData } from "@/data/profil";
 import { siteConfig } from "@/data/site";
-import { SplitHeadline } from "@/components/animations/SplitHeadline";
-import { RevealMedia } from "@/components/animations/RevealMedia";
-import { AnimatedCounter } from "@/components/animations/AnimatedCounter";
-import { AbstractBlob } from "@/components/animations/AbstractBlobs";
-import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
-import { MagneticButton } from "@/components/animations/MagneticButton";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
   title: "Profil Dusun",
   description:
-    "Informasi sejarah, letak geografis, batas wilayah, statistik kependudukan, struktur pengelola, dan visi misi Dusun Princi.",
+    "Kenali wilayah, lingkungan, sejarah, dan tata kelola Dusun Princi.",
   path: "/profil-dusun",
   image: "/images/hero-dusun.jpg",
 });
 
+function isPlaceholder(value: string) {
+  const normalized = value.trim();
+  return normalized.startsWith("[") && normalized.endsWith("]");
+}
+
+function profileValue(value: string, fallback = "Data resmi sedang diperbarui.") {
+  return isPlaceholder(value) ? fallback : value;
+}
+
+function SectionMarker({ number, label }: { number: string; label: string }) {
+  return (
+    <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em]">
+      <span className="text-forest">{number} /</span>
+      <span className="text-text-muted">{label}</span>
+    </div>
+  );
+}
+
+const profileSections = [
+  { number: "01", label: "Wilayah", href: "#wilayah" },
+  { number: "02", label: "Sejarah", href: "#sejarah" },
+  { number: "03", label: "Lingkungan", href: "#lingkungan" },
+  { number: "04", label: "Tata kelola", href: "#tata-kelola" },
+];
+
 export default function ProfilDusunPage() {
+  const verifiedTimeline = profilData.sejarah.timeline.filter(
+    (item) => !isPlaceholder(item.deskripsi),
+  );
+
   return (
     <div className="pt-24 sm:pt-28">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden pb-16 sm:pb-24">
-        <AbstractBlob
-          variant="sage"
-          interactive
-          className="absolute -right-24 -top-12 h-80 w-80 opacity-45"
-        />
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <SectionEyebrow code="01" label={profilData.hero.eyebrow} />
-              <SplitHeadline
-                as="h1"
-                triggerOnMount
-                text={profilData.hero.judul}
-                className="mt-4 font-display text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
-              />
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-text-muted sm:text-lg">
-                {profilData.hero.subjudul}
-              </p>
-            </div>
-            <div className="lg:col-span-5">
-              <RevealMedia triggerOnMount className="organic-mask-1 aspect-[4/3] bg-bg-secondary shadow-md">
-                <Image
-                  src={profilData.hero.gambar}
-                  alt="Profil lingkungan Dusun Princi"
-                  width={900}
-                  height={675}
-                  sizes="(max-width: 1023px) 100vw, 42vw"
-                  className="h-full w-full object-cover"
-                />
-              </RevealMedia>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Statistik / Demografi Animated Counters */}
-      <section className="border-y border-text-primary/10 bg-forest py-16 text-[#F7F4EE]">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div data-animate-stagger className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {profilData.statistik.map((stat) => (
-              <div
-                key={stat.label}
-                data-stagger-item
-                className="border-l border-[#F7F4EE]/20 pl-5"
+      <section className="pb-14 pt-8 sm:pb-20 sm:pt-12">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-6">
+            <SectionMarker number="01" label={profilData.hero.eyebrow} />
+            <h1 className="mt-5 max-w-[11ch] font-display text-[clamp(3.5rem,7vw,6.5rem)] font-medium leading-[0.98] tracking-[-0.055em] text-text-primary">
+              {profilData.hero.judul}
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-text-muted sm:text-lg">
+              {profilData.hero.subjudul}
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <Link
+                href="#wilayah"
+                className="group inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-medium text-[#F7F4EE] transition-colors hover:bg-forest-deep"
               >
-                <p className="font-mono text-xs uppercase tracking-widest text-earth-soft">
-                  {stat.label}
-                </p>
-                <p className="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-                  <AnimatedCounter target={stat.nilai} suffix={stat.satuan} />
-                </p>
-                <p className="mt-2 text-xs text-[#F7F4EE]/70">{stat.catatan}</p>
-              </div>
-            ))}
+                Jelajahi profil
+                <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+              </Link>
+              <span className="inline-flex items-center gap-2 text-sm text-text-muted">
+                <MapPin className="h-4 w-4 text-forest" />
+                {siteConfig.namaDusun}
+              </span>
+            </div>
           </div>
+
+          <figure className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-bg-secondary lg:col-span-6">
+            <Image
+              src={profilData.hero.gambar}
+              alt="Lingkungan hijau di kawasan Dusun Princi"
+              fill
+              priority
+              sizes="(max-width: 1023px) 100vw, 50vw"
+              className="object-cover"
+            />
+            <figcaption className="absolute bottom-4 left-4 rounded-full bg-[#14261D]/75 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F7F4EE] backdrop-blur-sm sm:bottom-6 sm:left-6">
+              Wilayah · Warga · Potensi lokal
+            </figcaption>
+          </figure>
         </div>
       </section>
 
-      {/* Sejarah & Timeline */}
-      <section className="py-20 sm:py-28">
+      <nav aria-label="Bagian profil dusun" className="bg-forest-deep text-[#F7F4EE]">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 px-5 sm:px-8 lg:grid-cols-4">
+          {profileSections.map((section) => (
+            <Link
+              key={section.href}
+              href={section.href}
+              className="group flex min-h-20 items-center gap-3 border-b border-[#F7F4EE]/15 py-4 transition-colors hover:text-earth-soft sm:min-h-24 lg:border-b-0 lg:border-r lg:last:border-r-0 lg:px-5"
+            >
+              <span className="font-mono text-xs text-earth-soft">{section.number}</span>
+              <span className="text-sm">{section.label}</span>
+              <ArrowUpRight className="ml-auto h-4 w-4 opacity-50 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
+            </Link>
+          ))}
+        </div>
+      </nav>
+
+      <section id="wilayah" className="scroll-mt-28 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
-              <SectionEyebrow code="SEJARAH" label="Asal-Usul & Jejak Wilayah" />
-              <SplitHeadline
-                as="h2"
-                text={profilData.sejarah.judul}
-                className="mt-4 font-display text-3xl font-medium leading-tight sm:text-4xl"
-              />
-              <p className="mt-5 text-base leading-relaxed text-text-muted">
-                {profilData.sejarah.pengantar}
+              <SectionMarker number="01" label="Letak & karakter" />
+              <h2 className="mt-5 max-w-lg font-display text-3xl font-medium leading-tight tracking-tight text-text-primary sm:text-5xl">
+                {profilData.geografis.judul}
+              </h2>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-text-muted">
+                {profileValue(
+                  profilData.geografis.deskripsi,
+                  "Informasi kondisi geografis sedang menunggu pemutakhiran data wilayah.",
+                )}
               </p>
-              <div className="mt-6 rounded-3xl border border-earth/30 bg-earth-soft/35 p-5">
-                <p className="font-mono text-xs uppercase tracking-wider text-forest">
-                  Asal-Usul Nama Dusun
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-text-primary">
-                  {profilData.sejarah.asalUsul}
-                </p>
+              <div className="mt-8 inline-flex items-center gap-3 border-t border-text-primary/10 pt-5 text-sm text-text-muted">
+                <Compass className="h-4 w-4 shrink-0 text-forest" />
+                <span>{siteConfig.namaDusun} · Informasi wilayah</span>
               </div>
             </div>
 
-            <div className="lg:col-span-7 lg:pl-8">
-              <div data-animate-stagger className="relative border-l border-text-primary/15 pl-8 space-y-10">
-                {profilData.sejarah.timeline.map((item, idx) => (
-                  <div key={item.judul} data-stagger-item className="relative">
-                    <span className="absolute -left-[41px] top-1 flex h-5 w-5 items-center justify-center rounded-[42%_58%_45%_55%/55%_42%_58%_45%] bg-forest font-mono text-[10px] text-[#F7F4EE]">
-                      {idx + 1}
-                    </span>
-                    <span className="font-mono text-xs uppercase tracking-widest text-sage">
-                      {item.periode}
-                    </span>
-                    <h3 className="mt-1 font-display text-2xl font-medium text-text-primary">
-                      {item.judul}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-text-muted sm:text-base">
-                      {item.deskripsi}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Geografis & Batas Wilayah */}
-      <section className="border-t border-text-primary/10 bg-bg-secondary/65 py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
-            <div className="lg:col-span-6">
-              <SectionEyebrow code="GEOGRAFI" label="Letak & Batas Wilayah" />
-              <SplitHeadline
-                as="h2"
-                text={profilData.geografis.judul}
-                className="mt-4 font-display text-3xl font-medium sm:text-4xl"
-              />
-              <p className="mt-4 text-base leading-relaxed text-text-muted">
-                {profilData.geografis.deskripsi}
-              </p>
-
-              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="lg:col-span-7">
+              <div className="grid grid-cols-1 border-t border-text-primary/15 sm:grid-cols-2">
                 {profilData.geografis.karakteristik.map((item) => (
                   <div
                     key={item.label}
-                    className="rounded-2xl border border-text-primary/10 bg-bg-surface p-4"
+                    className="border-b border-text-primary/15 py-5 sm:px-5 sm:[&:nth-child(odd)]:pl-0 sm:[&:nth-child(even)]:pr-0"
                   >
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-text-muted">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-text-muted">
                       {item.label}
                     </p>
-                    <p className="mt-1 text-sm font-medium text-text-primary">{item.nilai}</p>
+                    <p className="mt-2 text-sm font-medium leading-relaxed text-text-primary">
+                      {profileValue(item.nilai, "Menunggu pembaruan data")}
+                    </p>
                   </div>
                 ))}
               </div>
-            </div>
 
-            <div className="lg:col-span-6">
-              <div className="rounded-[32px] border border-text-primary/12 bg-bg-surface p-6 sm:p-8">
-                <div className="flex items-center gap-3">
-                  <Compass className="h-5 w-5 text-forest" />
-                  <h3 className="font-display text-xl font-medium">Batas Wilayah Administratif</h3>
-                </div>
-                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="mt-10">
+                <h3 className="font-mono text-[10px] uppercase tracking-[0.16em] text-text-muted">
+                  Batas wilayah administratif
+                </h3>
+                <div className="mt-4 grid grid-cols-1 gap-x-8 sm:grid-cols-2">
                   {profilData.geografis.batasWilayah.map((item) => (
                     <div
                       key={item.arah}
-                      className="rounded-2xl bg-bg-secondary/80 p-4 border border-text-primary/8"
+                      className="flex justify-between gap-4 border-b border-text-primary/10 py-3 text-sm"
                     >
-                      <p className="font-mono text-xs uppercase tracking-wider text-forest">
-                        {item.arah}
-                      </p>
-                      <p className="mt-1.5 text-sm text-text-primary">{item.batas}</p>
+                      <span className="text-text-muted">{item.arah}</span>
+                      <span className="text-right font-medium text-text-primary">
+                        {profileValue(item.batas, "Belum diperbarui")}
+                      </span>
                     </div>
                   ))}
                 </div>
-
-                <div className="mt-6 flex items-start gap-3 rounded-2xl border border-forest/15 bg-sage-soft/45 p-4 text-sm text-text-primary">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
-                  <div>
-                    <p className="font-medium">Alamat & Koordinat</p>
-                    <p className="mt-0.5 text-xs text-text-muted">
-                      {siteConfig.identitasWilayah.alamatLengkap} ({siteConfig.identitasWilayah.koordinat})
-                    </p>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Kondisi Lingkungan */}
-      <section className="py-20 sm:py-28">
+      <section id="sejarah" className="scroll-mt-28 bg-bg-secondary/70 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-6">
-              <RevealMedia className="organic-mask-2 aspect-[16/11] shadow-md">
-                <Image
-                  src={profilData.lingkungan.gambar}
-                  alt="Kondisi lingkungan hijau Dusun Princi"
-                  width={960}
-                  height={660}
-                  sizes="(max-width: 1023px) 100vw, 50vw"
-                  className="h-full w-full object-cover"
-                />
-              </RevealMedia>
-            </div>
-            <div className="lg:col-span-6 lg:pl-8">
-              <SectionEyebrow code="EKOSISTEM" label="Kondisi Lingkungan" />
-              <SplitHeadline
-                as="h2"
-                text={profilData.lingkungan.judul}
-                className="mt-4 font-display text-3xl font-medium sm:text-4xl"
-              />
-              <p className="mt-4 text-base leading-relaxed text-text-muted sm:text-lg">
-                {profilData.lingkungan.deskripsi}
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <SectionMarker number="02" label="Jejak wilayah" />
+              <h2 className="mt-5 font-display text-3xl font-medium leading-tight tracking-tight text-text-primary sm:text-5xl">
+                {profilData.sejarah.judul}
+              </h2>
+              <p className="mt-5 text-base leading-relaxed text-text-muted">
+                {profileValue(
+                  profilData.sejarah.pengantar,
+                  "Catatan sejarah Dusun Princi sedang dihimpun bersama warga dan sumber wilayah.",
+                )}
               </p>
-              <div className="mt-7">
-                <MagneticButton href="/potensi/taman-edukatif" variant="primary">
-                  <span>Lihat Taman Edukatif</span>
-                </MagneticButton>
+              <div className="mt-7 border-l-2 border-earth pl-5">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-forest">
+                  Asal-usul nama
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-text-muted">
+                  {profileValue(
+                    profilData.sejarah.asalUsul,
+                    "Narasi asal-usul nama akan ditambahkan setelah tersedia catatan yang terverifikasi.",
+                  )}
+                </p>
               </div>
+            </div>
+
+            <div className="lg:col-span-7 lg:pt-2">
+              <div className="border-t border-text-primary/15">
+                {verifiedTimeline.length > 0 ? (
+                  verifiedTimeline.map((item) => (
+                    <article
+                      key={item.judul}
+                      className="grid gap-3 border-b border-text-primary/15 py-7 sm:grid-cols-[10rem_1fr] sm:gap-8 sm:py-9"
+                    >
+                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-forest">
+                        {profileValue(item.periode, "Perkembangan saat ini")}
+                      </p>
+                      <div>
+                        <h3 className="font-display text-2xl font-medium text-text-primary">
+                          {item.judul}
+                        </h3>
+                        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-text-muted sm:text-base">
+                          {item.deskripsi}
+                        </p>
+                      </div>
+                    </article>
+                  ))
+                ) : (
+                  <p className="border-b border-text-primary/15 py-7 text-sm leading-relaxed text-text-muted">
+                    Catatan perkembangan wilayah akan ditampilkan setelah tersedia informasi yang
+                    terverifikasi.
+                  </p>
+                )}
+              </div>
+              <p className="mt-5 text-xs leading-relaxed text-text-muted">
+                Riwayat dan periode yang belum memiliki sumber terverifikasi tidak ditampilkan
+                sebagai fakta.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Struktur Pemerintahan & Pengelola + Visi Misi */}
-      <section className="border-t border-text-primary/10 bg-bg-secondary/50 py-20 sm:py-28">
+      <section id="lingkungan" className="scroll-mt-28 py-20 sm:py-28">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
+          <figure className="relative aspect-[5/4] overflow-hidden rounded-[1.75rem] bg-bg-secondary lg:col-span-6">
+            <Image
+              src={profilData.lingkungan.gambar}
+              alt="Pepohonan dan ruang hijau di lingkungan Dusun Princi"
+              fill
+              sizes="(max-width: 1023px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </figure>
+          <div className="lg:col-span-6">
+            <SectionMarker number="03" label="Ruang hijau & kehidupan" />
+            <h2 className="mt-5 font-display text-3xl font-medium leading-tight tracking-tight text-text-primary sm:text-5xl">
+              {profilData.lingkungan.judul}
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-text-muted sm:text-lg">
+              {profilData.lingkungan.deskripsi}
+            </p>
+            <Link
+              href="/potensi/taman-edukatif"
+              className="group mt-7 inline-flex items-center gap-2 border-b border-forest/30 pb-2 text-sm font-medium text-forest transition-colors hover:border-forest hover:text-forest-deep"
+            >
+              Jelajahi Taman Edukatif
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section id="tata-kelola" className="scroll-mt-28 bg-forest-deep py-20 text-[#F7F4EE] sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            {/* Struktur */}
+          <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
-              <div className="flex items-center gap-2.5">
-                <Users className="h-5 w-5 text-forest" />
-                <SectionEyebrow label="Tata Kelola Wilayah" />
+              <div className="flex items-center gap-3">
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-earth-soft">
+                  04 /
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#F7F4EE]/65">
+                  Pengelolaan wilayah
+                </span>
               </div>
-              <h2 className="mt-3 font-display text-3xl font-medium">
+              <h2 className="mt-5 max-w-xl font-display text-3xl font-medium leading-tight tracking-tight sm:text-5xl">
                 {profilData.pemerintahan.judul}
               </h2>
-              <p className="mt-2 text-sm text-text-muted">{profilData.pemerintahan.catatan}</p>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#F7F4EE]/65">
+                Susunan peran pengelola ditampilkan untuk memberi gambaran tanggung jawab; nama
+                resmi menunggu pembaruan data.
+              </p>
 
-              <div data-animate-stagger className="mt-8 divide-y divide-text-primary/12 rounded-3xl border border-text-primary/12 bg-bg-surface px-6">
+              <div className="mt-8 border-t border-[#F7F4EE]/20">
                 {profilData.pemerintahan.daftar.map((item) => (
-                  <div
+                  <article
                     key={item.jabatan}
-                    data-stagger-item
-                    className="flex flex-col justify-between gap-2 py-5 sm:flex-row sm:items-center"
+                    className="grid gap-2 border-b border-[#F7F4EE]/20 py-5 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-8"
                   >
                     <div>
-                      <p className="font-mono text-xs uppercase tracking-wider text-forest">
-                        {item.jabatan}
-                      </p>
-                      <p className="mt-1 font-display text-xl font-medium text-text-primary">
-                        {item.nama}
+                      <h3 className="text-sm font-medium text-[#F7F4EE]">{item.jabatan}</h3>
+                      <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-earth-soft">
+                        {profileValue(item.nama, "Nama belum diperbarui")}
                       </p>
                     </div>
-                    <p className="max-w-xs text-xs leading-relaxed text-text-muted sm:text-right">
+                    <p className="text-xs leading-relaxed text-[#F7F4EE]/65 sm:text-sm">
                       {item.keterangan}
                     </p>
-                  </div>
+                  </article>
                 ))}
               </div>
             </div>
 
-            {/* Visi Misi */}
-            <div className="lg:col-span-5">
-              <div className="rounded-[32px] bg-forest-deep p-7 text-[#F7F4EE] sm:p-9">
-                <div className="flex items-center gap-2.5 text-earth-soft">
-                  <ShieldCheck className="h-5 w-5" />
-                  <span className="font-mono text-xs uppercase tracking-widest">Visi & Misi</span>
-                </div>
-
-                <h3 className="mt-5 font-display text-2xl font-medium leading-snug">
-                  “{profilData.visiMisi.visi}”
+            <div className="lg:col-span-5 lg:pt-1">
+              <div className="lg:sticky lg:top-32">
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-earth-soft">
+                  Arah bersama
+                </p>
+                <h3 className="mt-5 font-display text-3xl font-medium leading-snug sm:text-4xl">
+                  {profileValue(
+                    profilData.visiMisi.visi,
+                    "Rumusan visi resmi belum tersedia pada data yang dihimpun.",
+                  )}
                 </h3>
-
-                <div className="mt-7 border-t border-[#F7F4EE]/15 pt-6">
-                  <p className="font-mono text-xs uppercase tracking-widest text-earth-soft">
-                    Arah Gerak Bersama
+                <div className="mt-8 border-t border-[#F7F4EE]/20 pt-6">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-earth-soft">
+                    Misi
                   </p>
-                  <ul className="mt-4 space-y-3.5 text-sm leading-relaxed text-[#F7F4EE]/85">
-                    {profilData.visiMisi.misi.map((misi, idx) => (
-                      <li key={misi} className="flex gap-3">
-                        <span className="font-mono text-xs text-earth-soft">0{idx + 1}</span>
+                  <ol className="mt-4 space-y-4">
+                    {profilData.visiMisi.misi.map((misi, index) => (
+                      <li key={misi} className="flex gap-4 text-sm leading-relaxed text-[#F7F4EE]/80">
+                        <span className="font-mono text-[10px] text-earth-soft">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
                         <span>{misi}</span>
                       </li>
                     ))}
-                  </ul>
+                  </ol>
                 </div>
               </div>
             </div>

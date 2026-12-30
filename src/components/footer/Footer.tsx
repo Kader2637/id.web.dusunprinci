@@ -1,119 +1,75 @@
 import Link from "next/link";
-import { ArrowUpRight, MapPin, Mail, Phone, QrCode } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { siteConfig } from "@/data/site";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-text-primary/10 bg-forest-deep text-[#F7F4EE]">
-      {/* Organic Background Silhouette */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1200 320"
-        className="pointer-events-none absolute -top-24 right-0 w-[680px] opacity-[0.06]"
-        fill="currentColor"
-      >
-        <path d="M400 80C560 -20 820 10 980 120C1140 230 1080 340 840 350C600 360 280 280 250 180C220 110 300 140 400 80Z" />
-      </svg>
+    <footer className="bg-bg-primary text-text-primary">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 sm:py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+        <div className="max-w-xl">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-forest">
+            Portal Wilayah · {siteConfig.namaDusun}
+          </p>
+          <h2 className="mt-3 font-display text-[clamp(2rem,3.4vw,3rem)] font-medium leading-[1.02] tracking-[-0.03em]">
+            Ruang tumbuh,
+            <br />
+            <span className="italic text-forest">cerita yang hidup.</span>
+          </h2>
+          <p className="mt-4 max-w-md text-sm leading-6 text-text-muted">
+            Informasi profil wilayah, potensi lokal, kegiatan warga, dan ruang belajar di Dusun
+            Princi.
+          </p>
+          <p className="mt-4 inline-flex items-center gap-2 font-mono text-[11px] tracking-wide text-text-muted">
+            <MapPin className="h-3.5 w-3.5 text-forest" />
+            {siteConfig.identitasWilayah.dusun}
+          </p>
+        </div>
 
-      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Brand & Identity */}
-          <div className="lg:col-span-5">
-            <div className="inline-flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-[44%_56%_40%_60%/58%_42%_58%_42%] bg-[#F7F4EE]/12 text-earth-soft">
-                <svg viewBox="0 0 28 28" className="h-5 w-5" fill="none" aria-hidden="true">
-                  <path
-                    d="M14 23V11M14 14C9.5 14 7 10.5 7 6.5C11.5 6.5 14 9 14 14ZM14 11.5C14 7.5 17 5 21.5 5C21.5 9.5 18.5 12 14 11.5Z"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
-              <div>
-                <p className="font-display text-xl font-semibold">{siteConfig.namaDusun}</p>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#F7F4EE]/60">
-                  Portal Digital Wilayah
-                </p>
-              </div>
-            </div>
-
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-[#F7F4EE]/75">
-              {siteConfig.deskripsiSingkat}
-            </p>
-
-            <div className="mt-6 inline-flex items-center gap-2.5 rounded-2xl border border-[#F7F4EE]/15 bg-[#F7F4EE]/6 px-4 py-3 text-xs text-[#F7F4EE]/85">
-              <QrCode className="h-4 w-4 text-earth-soft shrink-0" />
-              <span>
-                Taman Edukatif terintegrasi QR Code untuk tanaman & perangkat Smart Irrigation.
-              </span>
-            </div>
-          </div>
-
-          {/* Navigation */}
-          <div className="lg:col-span-3">
-            <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[#F7F4EE]/55">
-              Navigasi
-            </h2>
-            <ul className="mt-5 space-y-2.5">
+        <div>
+          <nav aria-label="Navigasi footer">
+            <h3 className="font-mono text-[10px] uppercase tracking-[0.18em] text-text-muted">
+              Jelajahi Situs
+            </h3>
+            <ul className="mt-4 grid grid-cols-2 gap-x-5 gap-y-2.5">
               {siteConfig.navItems.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="group inline-flex items-center gap-2 text-sm text-[#F7F4EE]/80 transition-colors hover:text-earth-soft"
+                    className="group inline-flex items-center gap-2 text-[13px] text-text-primary/75 transition-colors hover:text-forest"
                   >
-                    <span className="font-mono text-[11px] text-[#F7F4EE]/40">{item.code}</span>
+                    <span className="font-mono text-[9px] text-text-muted/70">{item.code}</span>
                     <span>{item.label}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
+                    <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" />
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Alamat & Kontak */}
-          <div className="lg:col-span-4">
-            <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[#F7F4EE]/55">
-              Wilayah & Kontak
-            </h2>
-            <ul className="mt-5 space-y-3.5 text-sm text-[#F7F4EE]/80">
-              <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-earth-soft" />
-                <span>{siteConfig.identitasWilayah.alamatLengkap}</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone className="h-4 w-4 shrink-0 text-earth-soft" />
-                <span>{siteConfig.kontak.telepon}</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <Mail className="h-4 w-4 shrink-0 text-earth-soft" />
-                <span>{siteConfig.kontak.email}</span>
-              </li>
-            </ul>
-
-            <div className="mt-6 flex flex-wrap gap-2">
-              <Link
-                href="/potensi/taman-edukatif"
-                className="rounded-full border border-[#F7F4EE]/20 px-4 py-1.5 text-xs font-medium text-[#F7F4EE] transition-colors hover:border-earth-soft hover:text-earth-soft"
-              >
-                Jelajahi Taman Edukatif
-              </Link>
-              <Link
-                href="/kontak"
-                className="rounded-full border border-[#F7F4EE]/20 px-4 py-1.5 text-xs font-medium text-[#F7F4EE] transition-colors hover:border-earth-soft hover:text-earth-soft"
-              >
-                Hubungi Pengelola
-              </Link>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm font-medium text-text-primary">Taman Edukatif · Panduan QR</p>
+              <p className="mt-1 text-xs text-text-muted">
+                Informasi tanaman dan Smart Irrigation.
+              </p>
             </div>
+            <Link
+              href="/potensi/taman-edukatif"
+              className="group inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-forest transition-colors hover:text-sage"
+            >
+              Buka Taman
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </Link>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#F7F4EE]/12 pt-8 text-xs text-[#F7F4EE]/55 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-2 pt-1 text-[11px] text-text-muted sm:flex-row sm:items-center sm:justify-between lg:col-span-2">
           <p>
-            © {new Date().getFullYear()} {siteConfig.namaDusun}. Pusat Informasi Wilayah & Taman Edukatif.
+            © {new Date().getFullYear()} {siteConfig.namaDusun}. Informasi wilayah dan potensi lokal.
           </p>
-          <p className="font-mono">{siteConfig.identitasWilayah.koordinat}</p>
+          <p>
+            Developed by <span className="font-medium text-text-primary">KKN KELOMPOK 1 UNMER</span>
+          </p>
         </div>
       </div>
     </footer>

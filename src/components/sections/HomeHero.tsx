@@ -68,7 +68,7 @@ export function HomeHero() {
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8">
         <div className="home-hero-enter flex items-center justify-between text-xs text-[#F7F4EE]/75">
           <span className="font-mono tracking-[0.16em] uppercase">
-            00 / {siteConfig.namaDusun}
+            01 / {siteConfig.namaDusun}
           </span>
           <div className="hidden sm:block">
             <TypingSubtitle

@@ -24,7 +24,6 @@ export default function TamanEdukatifPage() {
       <section className="relative overflow-hidden pb-16 sm:pb-24">
         <AbstractBlob
           variant="sage"
-          interactive
           className="absolute -right-24 top-0 h-80 w-80 opacity-45"
         />
 
@@ -66,7 +65,6 @@ export default function TamanEdukatifPage() {
             <div className="lg:col-span-6">
               <RevealMedia
                 triggerOnMount
-                revealDuration={1.8}
                 className="organic-mask-1 aspect-[4/3.5] shadow-lg"
               >
                 <Image

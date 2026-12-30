@@ -19,8 +19,8 @@ export interface PejabatDusun {
 
 export const profilData = {
   hero: {
-    eyebrow: "PROFIL WILAYAH",
-    judul: "Tentang Wilayah & Tata Kelola Dusun Princi.",
+    eyebrow: "PROFIL DUSUN",
+    judul: "Princi, lebih dekat.",
     subjudul:
       "Catatan geografis, sosial, dan kelembagaan yang disusun sebagai arsip terbuka bagi warga maupun pengunjung.",
     gambar: "/images/crop-intro.jpg",

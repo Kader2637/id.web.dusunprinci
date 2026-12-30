@@ -1,11 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+import { useEffect, useRef, useState } from "react";
+import { observeInViewport } from "@/lib/scrollReveal";
 
 interface AnimatedCounterProps {
   target: number;
@@ -17,34 +13,44 @@ export function AnimatedCounter({ target, suffix = "", className = "" }: Animate
   const ref = useRef<HTMLSpanElement>(null);
   const [value, setValue] = useState(0);
 
-  useGSAP(
-    () => {
-      const el = ref.current;
-      if (!el) return;
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
 
-      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (prefersReducedMotion) {
-        setValue(target);
-        return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setValue(target);
+      return;
+    }
+
+    let frame = 0;
+    let stopObserving = () => {};
+    let previousValue = -1;
+    let startedAt = 0;
+    const animate = (now: number) => {
+      const progress = Math.min((now - startedAt) / 700, 1);
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+      const nextValue = Math.round(target * easedProgress);
+
+      if (nextValue !== previousValue) {
+        previousValue = nextValue;
+        setValue(nextValue);
       }
 
-      const counter = { val: 0 };
-      gsap.to(counter, {
-        val: target,
-        duration: 1.6,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: el,
-          start: "top 88%",
-          toggleActions: "play none restart reset",
-        },
-        onUpdate: () => {
-          setValue(Math.round(counter.val));
-        },
-      });
-    },
-    { scope: ref, dependencies: [target] }
-  );
+      if (progress < 1) frame = requestAnimationFrame(animate);
+    };
+
+    stopObserving = observeInViewport(element, (isVisible) => {
+      if (!isVisible || frame) return;
+      stopObserving();
+      startedAt = performance.now();
+      frame = requestAnimationFrame(animate);
+    });
+
+    return () => {
+      stopObserving();
+      cancelAnimationFrame(frame);
+    };
+  }, [target]);
 
   return (
     <span ref={ref} className={className}>

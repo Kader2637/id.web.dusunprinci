@@ -1,12 +1,12 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { observeScrollReveal } from "@/lib/scrollReveal";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(useGSAP);
 
 export function PageTransitionWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -27,80 +27,50 @@ export function PageTransitionWrapper({ children }: { children: React.ReactNode 
       }
 
       gsap.set(curtain, { scaleY: 1, transformOrigin: "top center" });
-      gsap.set(content, { opacity: 0, y: 14 });
+      gsap.set(content, { opacity: 0, y: 10 });
 
-      const tl = gsap.timeline();
-      tl.to(curtain, {
-        scaleY: 0,
-        duration: 0.78,
-        ease: "power3.inOut",
-      }).to(
-        content,
-        { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" },
-        "-=0.42"
-      );
-
-      const staggerItems = content.querySelectorAll<HTMLElement>("[data-animate-stagger]");
-      if (staggerItems.length) {
-        staggerItems.forEach((group) => {
-          const childrenEls = group.querySelectorAll<HTMLElement>("[data-stagger-item]");
-          if (!childrenEls.length) return;
-          gsap.fromTo(
-            childrenEls,
-            { opacity: 0, y: 22 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 1,
-              stagger: 0.11,
-              ease: "power3.out",
-              scrollTrigger: {
-                trigger: group,
-                start: "top 88%",
-                toggleActions: "play none restart reset",
-              },
-            }
-          );
-        });
-      }
-
-      const sectionTargets = Array.from(
-        content.querySelectorAll<HTMLElement>("main section:not(.home-hero) > div.mx-auto")
-      ).filter(
-        (target) =>
-          !target.closest("article") && !target.querySelector("article, [data-animate-stagger]")
-      );
-      const articleTargets = Array.from(content.querySelectorAll<HTMLElement>("main article")).filter(
-        (target) => !target.closest("[data-stagger-item]") && !target.parentElement?.closest("article")
-      );
-
-      [...sectionTargets, ...articleTargets].forEach((target) => {
-        gsap.fromTo(
-          target,
-          { opacity: 0, y: 22 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: target,
-              start: "top 88%",
-              toggleActions: "play none restart reset",
-            },
-          }
-        );
-      });
+      gsap
+        .timeline()
+        .to(curtain, { scaleY: 0, duration: 0.42, ease: "power2.inOut" })
+        .to(content, { opacity: 1, y: 0, duration: 0.38, ease: "power2.out" }, "-=0.2");
     },
     { scope: contentRef, dependencies: [pathname] }
   );
+
+  useEffect(() => {
+    const content = contentRef.current;
+    if (!content) return;
+
+    const sectionTargets = Array.from(
+      content.querySelectorAll<HTMLElement>(
+        "main section:not(.home-hero) > div.mx-auto, main section.mx-auto > div"
+      )
+    ).filter((target) => {
+      if (target.closest("article")) return false;
+      return !target.querySelector(
+        "article, [data-animate-stagger], [data-galeri-card], [data-scroll-reveal]"
+      );
+    });
+
+    const articleTargets = Array.from(content.querySelectorAll<HTMLElement>("main article")).filter(
+      (target) =>
+        !target.closest("[data-stagger-item]") &&
+        !target.parentElement?.closest("article")
+    );
+
+    const staggerTargets = Array.from(content.querySelectorAll<HTMLElement>("[data-stagger-item]"));
+    const targets = [...new Set([...sectionTargets, ...articleTargets, ...staggerTargets])];
+    const cleanups = targets.map(observeScrollReveal);
+
+    return () => cleanups.forEach((cleanup) => cleanup());
+  }, [pathname]);
 
   return (
     <div className="relative min-h-screen">
       <div
         ref={curtainRef}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[70] bg-forest-deep origin-top scale-y-0"
+        className="pointer-events-none fixed inset-0 z-[70] origin-top scale-y-0 bg-forest-deep"
       />
       <div ref={contentRef}>{children}</div>
     </div>

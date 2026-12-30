@@ -39,12 +39,16 @@ export function HomePotensiShowcaseClient({ items }: { items: PotensiItem[] }) {
       </div>
 
       {/* Right Hairline Editorial Index */}
-      <div className="divide-y divide-text-primary/14 border-y border-text-primary/14 lg:col-span-7">
+      <div
+        data-animate-stagger
+        className="divide-y divide-text-primary/14 border-y border-text-primary/14 lg:col-span-7"
+      >
         {items.map((item, idx) => {
           const isActive = idx === activeIndex;
           return (
             <div
               key={item.id}
+              data-stagger-item
               onMouseEnter={() => setActiveIndex(idx)}
               onFocus={() => setActiveIndex(idx)}
               className="group py-6 transition-colors sm:py-7"
