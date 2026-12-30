@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
@@ -8,9 +9,26 @@ import { TypingSubtitle } from "@/components/animations/TypingSubtitle";
 import { MagneticButton } from "@/components/animations/MagneticButton";
 
 export function HomeHero() {
+  const heroRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      const [entry] = entries;
+      if (entry) hero.dataset.heroVisible = String(entry.isIntersecting);
+    });
+
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
-      className="relative flex h-[100svh] min-h-[660px] w-full flex-col justify-between overflow-hidden bg-forest-deep text-[#F7F4EE] pt-22 pb-8 sm:pt-28 sm:pb-12"
+      ref={heroRef}
+      data-hero-visible="true"
+      className="home-hero relative flex h-[100svh] min-h-[660px] w-full flex-col justify-between overflow-hidden bg-forest-deep text-[#F7F4EE] pt-22 pb-8 sm:pt-28 sm:pb-12"
     >
       {/* Fullscreen Photographic Canvas */}
       <div className="absolute inset-0 z-0 overflow-hidden">

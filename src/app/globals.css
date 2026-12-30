@@ -114,6 +114,11 @@ body {
   will-change: transform;
 }
 
+.home-hero[data-hero-visible="false"] .home-hero-photo-drift,
+.home-hero[data-hero-visible="false"] .home-hero-mist {
+  animation-play-state: paused;
+}
+
 @keyframes home-hero-photo-drift {
   from {
     transform: scale(1.025) translate3d(-0.45%, 0.2%, 0);

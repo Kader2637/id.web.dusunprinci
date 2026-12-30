@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface TypingSubtitleProps {
   phrases: string[];
@@ -8,11 +8,27 @@ interface TypingSubtitleProps {
 }
 
 export function TypingSubtitle({ phrases, className = "" }: TypingSubtitleProps) {
+  const subtitleRef = useRef<HTMLSpanElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [displayed, setDisplayed] = useState("");
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
+    const subtitle = subtitleRef.current;
+    if (!subtitle) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsVisible(entry?.isIntersecting ?? false);
+    });
+
+    observer.observe(subtitle);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isVisible) return;
+
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) {
       setDisplayed(phrases[0] ?? "");
@@ -40,10 +56,11 @@ export function TypingSubtitle({ phrases, className = "" }: TypingSubtitleProps)
     }
 
     return () => clearTimeout(timeout);
-  }, [displayed, deleting, phraseIndex, phrases]);
+  }, [displayed, deleting, phraseIndex, phrases, isVisible]);
 
   return (
     <span
+      ref={subtitleRef}
       className={`relative isolate inline-flex h-10 w-[22rem] max-w-[55vw] items-center gap-2.5 overflow-hidden rounded-full border border-[#F7F4EE]/20 bg-[#102118]/55 px-3.5 font-mono text-[10px] tracking-[0.1em] text-[#F7F4EE]/90 shadow-[0_10px_28px_rgba(0,0,0,0.16)] backdrop-blur-md sm:text-xs ${className}`}
     >
       <span
