@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 850" fill="none">
+  <defs>
+    <linearGradient id="bg-iot" x1="0" y1="0" x2="1000" y2="850" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2EFE8"/>
+      <stop offset="100%" stop-color="#DDE4DA"/>
+    </linearGradient>
+    <linearGradient id="box-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ECEEEB"/>
+      <stop offset="100%" stop-color="#CFD5CE"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="850" fill="url(#bg-iot)"/>
+  <path d="M120 260C160 110 420 75 640 130C860 185 900 420 825 600C750 780 430 810 230 725C30 640 80 410 120 260Z" fill="#CAD7C5" opacity="0.55"/>
+  <!-- Foliage behind post -->
+  <path d="M160 690C195 585 270 530 335 550C350 620 285 695 160 690Z" fill="#2A4D35" opacity="0.85"/>
+  <path d="M820 675C775 565 695 520 630 555C620 635 695 690 820 675Z" fill="#3B6347" opacity="0.85"/>
+  <!-- Ground Bed -->
+  <path d="M0 715C240 675 720 670 1000 725V850H0V715Z" fill="#463A2E"/>
+  <path d="M0 740C280 710 680 705 1000 755V850H0V740Z" fill="#2E261E"/>
+  <!-- Teak Wood Post -->
+  <rect x="462" y="120" width="76" height="630" rx="10" fill="#7D5E42"/>
+  <rect x="462" y="120" width="24" height="630" rx="8" fill="#684D35"/>
+  <!-- Small Solar Panel angled on top -->
+  <path d="M395 110L605 78L625 148L415 180L395 110Z" fill="#1F342A" stroke="#C8CECA" stroke-width="4"/>
+  <path d="M445 102L465 172M500 94L520 164M555 86L575 156M405 145L615 113" stroke="#537A64" stroke-width="1.5"/>
+  <!-- IP65 Enclosure Box -->
+  <rect x="330" y="210" width="340" height="390" rx="28" fill="#B8C0B8"/>
+  <rect x="342" y="200" width="316" height="388" rx="24" fill="url(#box-grad)" stroke="#9DA69D" stroke-width="3"/>
+  <rect x="366" y="226" width="268" height="336" rx="16" fill="#F4F6F3" stroke="#C5CCC4" stroke-width="2"/>
+  <!-- Hinges & Latch -->
+  <rect x="328" y="268" width="16" height="44" rx="5" fill="#7D867E"/>
+  <rect x="328" y="476" width="16" height="44" rx="5" fill="#7D867E"/>
+  <rect x="650" y="370" width="18" height="58" rx="6" fill="#5D675F"/>
+  <!-- Subtle Status Indicator & Label Area -->
+  <circle cx="404" cy="272" r="9" fill="#2F6E49"/>
+  <circle cx="436" cy="272" r="9" fill="#D49A45"/>
+  <rect x="394" y="315" width="212" height="118" rx="12" fill="#E6EBE4" stroke="#B7C4B4" stroke-width="1.5"/>
+  <!-- Stylized QR Badge on Box -->
+  <rect x="415" y="334" width="76" height="76" rx="8" fill="#FFFFFF" stroke="#21402B" stroke-width="2"/>
+  <rect x="425" y="344" width="18" height="18" rx="2" fill="#21402B"/>
+  <rect x="463" y="344" width="18" height="18" rx="2" fill="#21402B"/>
+  <rect x="425" y="382" width="18" height="18" rx="2" fill="#21402B"/>
+  <rect x="453" y="372" width="10" height="10" fill="#21402B"/>
+  <rect x="468" y="385" width="12" height="12" fill="#21402B"/>
+  <rect x="508" y="346" width="78" height="10" rx="4" fill="#21402B" opacity="0.75"/>
+  <rect x="508" y="366" width="58" height="8" rx="4" fill="#6E8B74"/>
+  <rect x="508" y="384" width="66" height="8" rx="4" fill="#6E8B74" opacity="0.65"/>
+  <!-- Conduits going to Soil -->
+  <path d="M430 588V690C430 715 415 730 385 735H255" stroke="#2F3B33" stroke-width="12" stroke-linecap="round"/>
+  <path d="M570 588V685C570 715 595 730 625 735H765" stroke="#2F3B33" stroke-width="12" stroke-linecap="round"/>
+  <rect x="420" y="582" width="20" height="22" rx="4" fill="#5D675F"/>
+  <rect x="560" y="582" width="20" height="22" rx="4" fill="#5D675F"/>
+</svg>

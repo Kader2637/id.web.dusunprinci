@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 1100" fill="none">
+  <rect width="950" height="1100" fill="#F5F1E8"/>
+  <path d="M130 280C210 130 480 110 680 190C880 270 870 570 755 765C640 960 320 970 165 810C10 650 50 430 130 280Z" fill="#E7DFCE" opacity="0.78"/>
+  <!-- Teak Table Surface -->
+  <path d="M40 760H910L870 960H80L40 760Z" fill="#B58E63"/>
+  <rect x="40" y="740" width="870" height="32" rx="10" fill="#C9A377"/>
+  <!-- Woven Bamboo Basket -->
+  <path d="M175 610H455L425 745H205L175 610Z" fill="#D5B27C" stroke="#8C6A3E" stroke-width="4"/>
+  <path d="M185 645H445M195 685H435M205 720H425" stroke="#8C6A3E" stroke-width="3" opacity="0.65"/>
+  <path d="M235 610L250 745M315 610V745M395 610L380 745" stroke="#8C6A3E" stroke-width="3" opacity="0.65"/>
+  <!-- Glass Jar of Forest Honey -->
+  <rect x="520" y="480" width="150" height="260" rx="28" fill="#FBF9F4" fill-opacity="0.75" stroke="#8B9E8E" stroke-width="3"/>
+  <rect x="536" y="540" width="118" height="184" rx="18" fill="#D48B2A" opacity="0.88"/>
+  <rect x="545" y="446" width="100" height="38" rx="8" fill="#5D4735"/>
+  <rect x="548" y="585" width="94" height="84" rx="8" fill="#F7F4EE" stroke="#22402C" stroke-width="2"/>
+  <path d="M570 618H620M570 638H605" stroke="#22402C" stroke-width="4" stroke-linecap="round"/>
+  <!-- Ceramic Bowl & Herbal Leaves -->
+  <path d="M675 670C675 720 715 745 775 745C835 745 875 720 875 670H675Z" fill="#2A4D35"/>
+  <path d="M315 610C305 530 345 480 390 480C415 530 375 585 315 610Z" fill="#3C6446"/>
+  <path d="M265 610C235 550 250 495 290 495C315 535 300 580 265 610Z" fill="#22402B"/>
+  <rect x="44" y="44" width="862" height="1012" rx="28" stroke="#22402C" stroke-opacity="0.14" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" fill="none">
+  <defs>
+    <linearGradient id="bg-mangga" x1="0" y1="0" x2="900" y2="1100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F2EA"/>
+      <stop offset="100%" stop-color="#E5E9DD"/>
+    </linearGradient>
+    <linearGradient id="mango-1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E4B54A"/>
+      <stop offset="55%" stop-color="#769B46"/>
+      <stop offset="100%" stop-color="#375C34"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1100" fill="url(#bg-mangga)"/>
+  <path d="M160 220C290 95 570 110 705 250C840 390 800 695 660 855C520 1015 240 970 130 790C20 610 30 345 160 220Z" fill="#DCE4D5" opacity="0.72"/>
+  <!-- Branch -->
+  <path d="M80 265C260 280 430 325 600 350C720 368 805 340 860 300" stroke="#534234" stroke-width="16" stroke-linecap="round"/>
+  <path d="M350 310C350 390 348 440 342 490" stroke="#625140" stroke-width="6" stroke-linecap="round"/>
+  <path d="M555 345C560 440 562 490 558 560" stroke="#625140" stroke-width="6" stroke-linecap="round"/>
+  <!-- Elongated Mango Leaves -->
+  <path d="M250 285C165 205 185 110 265 115C335 120 315 225 250 285Z" fill="#21402B"/>
+  <path d="M285 292C210 365 120 420 128 495C136 565 235 485 285 292Z" fill="#2E543A"/>
+  <path d="M430 320C450 215 545 165 595 215C640 260 535 335 430 320Z" fill="#3B6447"/>
+  <path d="M475 332C435 440 425 545 470 595C510 640 545 495 475 332Z" fill="#24462F"/>
+  <path d="M645 352C695 250 795 245 815 305C835 365 725 395 645 352Z" fill="#2F563B"/>
+  <path d="M670 355C720 455 775 550 735 615C695 680 630 535 670 355Z" fill="#466F51"/>
+  <!-- Mangoes -->
+  <path d="M342 478C398 475 435 535 426 620C418 695 365 758 310 742C258 727 252 645 270 572C285 510 308 480 342 478Z" fill="url(#mango-1)"/>
+  <path d="M558 538C632 535 680 612 666 718C652 824 580 902 512 882C448 864 438 760 462 665C482 585 514 540 558 538Z" fill="url(#mango-1)"/>
+  <ellipse cx="525" cy="635" rx="22" ry="52" transform="rotate(14 525 635)" fill="#F7DC88" opacity="0.35"/>
+  <ellipse cx="318" cy="560" rx="16" ry="38" transform="rotate(14 318 560)" fill="#F7DC88" opacity="0.35"/>
+  <rect x="44" y="44" width="812" height="1012" rx="28" stroke="#21402B" stroke-opacity="0.16" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" fill="none">
+  <defs>
+    <linearGradient id="bg-jeruk" x1="0" y1="0" x2="900" y2="1100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2EFE8"/>
+      <stop offset="100%" stop-color="#E4E8DF"/>
+    </linearGradient>
+    <radialGradient id="sun-jeruk" cx="68%" cy="24%" r="55%">
+      <stop offset="0%" stop-color="#E7D8BE" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#E7D8BE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fruit-jeruk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F09A3E"/>
+      <stop offset="100%" stop-color="#C85D1F"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1100" fill="url(#bg-jeruk)"/>
+  <rect width="900" height="1100" fill="url(#sun-jeruk)"/>
+  <path d="M120 340C160 160 410 90 590 155C770 220 820 450 755 660C690 870 430 980 245 905C60 830 80 520 120 340Z" fill="#D9E2D4" opacity="0.65"/>
+  <path d="M170 760C300 710 470 720 690 790C760 812 815 860 840 940H60C90 850 115 781 170 760Z" fill="#C7D3C0" opacity="0.5"/>
+  <!-- Main Branch -->
+  <path d="M430 1010C435 830 455 660 490 500C520 360 560 250 640 160" stroke="#4D3D2D" stroke-width="16" stroke-linecap="round"/>
+  <path d="M468 620C380 560 295 470 220 350" stroke="#5A4837" stroke-width="11" stroke-linecap="round"/>
+  <path d="M495 480C585 450 660 400 740 315" stroke="#5A4837" stroke-width="10" stroke-linecap="round"/>
+  <path d="M446 770C370 740 280 730 190 695" stroke="#5A4837" stroke-width="9" stroke-linecap="round"/>
+  <!-- Leaves -->
+  <path d="M220 350C170 300 185 210 250 205C305 200 315 285 220 350Z" fill="#23432D"/>
+  <path d="M280 420C215 410 175 465 215 510C260 555 320 495 280 420Z" fill="#355B40"/>
+  <path d="M365 510C325 435 375 360 435 385C490 408 455 490 365 510Z" fill="#2B4D36"/>
+  <path d="M525 365C470 310 495 225 560 230C620 235 610 320 525 365Z" fill="#23432D"/>
+  <path d="M640 160C670 95 755 95 770 155C785 215 700 230 640 160Z" fill="#3A6346"/>
+  <path d="M605 425C645 355 740 365 750 430C760 495 660 500 605 425Z" fill="#23432D"/>
+  <path d="M740 315C775 255 845 275 835 335C825 395 750 385 740 315Z" fill="#4E7858"/>
+  <path d="M285 715C210 695 170 620 225 585C275 552 330 635 285 715Z" fill="#2E5139"/>
+  <path d="M510 630C575 585 660 615 645 685C630 755 535 725 510 630Z" fill="#355B40"/>
+  <!-- Oranges -->
+  <circle cx="345" cy="560" r="68" fill="url(#fruit-jeruk)"/>
+  <ellipse cx="322" cy="534" rx="18" ry="11" transform="rotate(-25 322 534)" fill="#F9C17D" opacity="0.55"/>
+  <circle cx="570" cy="485" r="76" fill="url(#fruit-jeruk)"/>
+  <ellipse cx="545" cy="456" rx="22" ry="13" transform="rotate(-25 545 456)" fill="#F9C17D" opacity="0.55"/>
+  <circle cx="620" cy="295" r="54" fill="url(#fruit-jeruk)"/>
+  <ellipse cx="602" cy="274" rx="15" ry="9" transform="rotate(-25 602 274)" fill="#F9C17D" opacity="0.55"/>
+  <circle cx="255" cy="685" r="48" fill="#5D8753"/>
+  <!-- Fine Botanical Lines -->
+  <path d="M220 350L245 225M525 365L555 245M605 425L730 430" stroke="#769E7F" stroke-width="2" opacity="0.6"/>
+  <rect x="44" y="44" width="812" height="1012" rx="28" stroke="#23432D" stroke-opacity="0.16" stroke-width="1.5"/>
+</svg>

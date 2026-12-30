@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 850" fill="none">
+  <defs>
+    <linearGradient id="bg-pertanian" x1="0" y1="0" x2="0" y2="850" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4EFE4"/>
+      <stop offset="100%" stop-color="#D7E2CE"/>
+    </linearGradient>
+  </defs>
+  <rect width="1100" height="850" fill="url(#bg-pertanian)"/>
+  <circle cx="240" cy="185" r="95" fill="#E9D3A6" opacity="0.65"/>
+  <!-- Layered Terraced Hills -->
+  <path d="M0 360C280 280 560 330 820 390C960 422 1040 400 1100 380V850H0V360Z" fill="#9BB498"/>
+  <path d="M0 445C240 420 510 400 760 470C920 515 1020 480 1100 465V850H0V445Z" fill="#6F9070"/>
+  <path d="M0 535C300 490 610 530 880 595C980 618 1050 605 1100 595V850H0V535Z" fill="#3D6445"/>
+  <path d="M0 640C350 605 680 645 1100 710V850H0V640Z" fill="#23432D"/>
+  <!-- Contour Lines of Terraces -->
+  <path d="M40 495C310 465 560 485 890 545M20 595C320 565 620 600 980 660M10 715C340 690 670 720 1050 785" stroke="#B7CEB2" stroke-width="3" stroke-dasharray="10 12" opacity="0.7"/>
+  <!-- Stylized Crop Rows -->
+  <g fill="#4E7952">
+    <circle cx="220" cy="610" r="24"/><circle cx="290" cy="616" r="26"/><circle cx="360" cy="625" r="25"/><circle cx="430" cy="635" r="24"/>
+    <circle cx="620" cy="675" r="28"/><circle cx="700" cy="688" r="26"/><circle cx="780" cy="702" r="25"/><circle cx="860" cy="715" r="24"/>
+  </g>
+  <g fill="#81A678">
+    <circle cx="220" cy="602" r="14"/><circle cx="290" cy="608" r="16"/><circle cx="360" cy="617" r="15"/><circle cx="430" cy="627" r="14"/>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 850" fill="none">
+  <rect width="1100" height="850" fill="#F4F0E7"/>
+  <path d="M110 210C230 90 540 85 770 165C1000 245 1020 515 890 675C760 835 380 835 190 710C0 585 -10 330 110 210Z" fill="#DFE7D7" opacity="0.72"/>
+  <!-- Garden Grounds -->
+  <path d="M0 570C310 535 750 545 1100 605V850H0V570Z" fill="#466D4D"/>
+  <path d="M0 665C320 635 700 655 1100 710V850H0V665Z" fill="#294831"/>
+  <!-- Young Sapling Being Planted in Center -->
+  <path d="M550 675V455" stroke="#534131" stroke-width="11" stroke-linecap="round"/>
+  <path d="M550 520C490 485 480 420 530 410C575 400 580 475 550 520Z" fill="#22402B"/>
+  <path d="M550 485C605 450 635 395 595 365C555 335 530 420 550 485Z" fill="#3D6949"/>
+  <ellipse cx="550" cy="680" rx="110" ry="26" fill="#4E3B2B"/>
+  <!-- Abstract Stylized Community Figures Working Together -->
+  <g>
+    <circle cx="335" cy="365" r="36" fill="#C9A87C"/>
+    <path d="M270 590C275 475 305 425 345 425C385 425 415 475 420 590H270Z" fill="#22402B"/>
+    <path d="M385 485L495 620" stroke="#C9A87C" stroke-width="18" stroke-linecap="round"/>
+  </g>
+  <g>
+    <circle cx="765" cy="355" r="36" fill="#B99466"/>
+    <path d="M695 595C700 470 730 418 770 418C810 418 840 470 845 595H695Z" fill="#D4B88C"/>
+    <path d="M720 480L610 610" stroke="#B99466" stroke-width="18" stroke-linecap="round"/>
+  </g>
+  <!-- Watering Can -->
+  <rect x="615" y="595" width="76" height="58" rx="12" fill="#6E8B74"/>
+  <path d="M615 612L575 585" stroke="#6E8B74" stroke-width="10" stroke-linecap="round"/>
+</svg>

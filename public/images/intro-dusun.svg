@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 850" fill="none">
+  <defs>
+    <linearGradient id="sky-intro" x1="0" y1="0" x2="0" y2="850" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F0E6"/>
+      <stop offset="65%" stop-color="#E4EAD9"/>
+      <stop offset="100%" stop-color="#CEDBC7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1100" height="850" fill="url(#sky-intro)"/>
+  <!-- Sun Halo -->
+  <circle cx="820" cy="190" r="110" fill="#ECD8B2" opacity="0.6"/>
+  <circle cx="820" cy="190" r="64" fill="#F6E8CC" opacity="0.9"/>
+  <!-- Distant Hills -->
+  <path d="M0 440C200 340 420 365 620 420C820 475 960 360 1100 390V850H0V440Z" fill="#A9BFA6"/>
+  <path d="M0 510C180 465 390 430 585 495C780 560 950 475 1100 505V850H0V510Z" fill="#779678"/>
+  <!-- Foreground Meadow & Stone Path -->
+  <path d="M0 580C320 540 720 560 1100 620V850H0V580Z" fill="#3D6145"/>
+  <path d="M440 850C470 730 520 645 620 570C650 548 670 545 685 552C610 645 595 740 625 850H440Z" fill="#D5C8B3"/>
+  <!-- Traditional-Modern Wooden Pavilion -->
+  <path d="M620 430L760 355L900 430H620Z" fill="#5D4735"/>
+  <path d="M648 430H872V545H648V430Z" fill="#EAE3D4"/>
+  <rect x="664" y="430" width="14" height="115" fill="#6F5641"/>
+  <rect x="842" y="430" width="14" height="115" fill="#6F5641"/>
+  <rect x="730" y="468" width="60" height="77" rx="4" fill="#334B38"/>
+  <!-- Organic Trees & Bamboo -->
+  <path d="M185 650V390" stroke="#4D3D2D" stroke-width="14" stroke-linecap="round"/>
+  <path d="M115 395C95 315 155 245 215 265C275 285 275 375 185 415C135 435 125 425 115 395Z" fill="#21402B"/>
+  <path d="M265 445C255 370 310 310 365 335C415 358 395 440 315 465C275 478 270 465 265 445Z" fill="#2D5439"/>
+  <path d="M945 620C935 505 975 415 1015 335M975 625C985 520 1020 435 1055 365" stroke="#2D5439" stroke-width="8" stroke-linecap="round"/>
+  <!-- Stepping Stones -->
+  <ellipse cx="535" cy="795" rx="48" ry="16" fill="#B9AA92"/>
+  <ellipse cx="558" cy="732" rx="40" ry="13" fill="#B9AA92"/>
+  <ellipse cx="585" cy="676" rx="32" ry="10" fill="#B9AA92"/>
+  <ellipse cx="614" cy="628" rx="24" ry="8" fill="#B9AA92"/>
+</svg>

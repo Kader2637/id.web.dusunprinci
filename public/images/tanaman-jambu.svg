@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" fill="none">
+  <defs>
+    <linearGradient id="bg-jambu" x1="0" y1="0" x2="900" y2="1100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F1EB"/>
+      <stop offset="100%" stop-color="#E6E7DC"/>
+    </linearGradient>
+    <linearGradient id="jambu-fruit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D95358"/>
+      <stop offset="100%" stop-color="#9A2D38"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1100" fill="url(#bg-jambu)"/>
+  <path d="M140 310C185 150 385 110 565 160C745 210 810 415 760 635C710 855 495 975 290 925C85 875 95 470 140 310Z" fill="#DFDFD2" opacity="0.65"/>
+  <path d="M445 990C445 785 450 580 420 390C398 250 330 165 245 120" stroke="#5B493A" stroke-width="15" stroke-linecap="round"/>
+  <path d="M435 555C535 505 630 435 725 320" stroke="#5B493A" stroke-width="11" stroke-linecap="round"/>
+  <path d="M442 685C340 655 245 605 170 535" stroke="#5B493A" stroke-width="10" stroke-linecap="round"/>
+  <!-- Crisp Jambu Leaves -->
+  <path d="M245 120C215 65 275 35 325 75C375 115 325 165 245 120Z" fill="#2A4D35"/>
+  <path d="M350 285C275 245 255 165 320 145C385 125 415 215 350 285Z" fill="#21402B"/>
+  <path d="M470 435C455 340 530 285 585 335C640 385 565 465 470 435Z" fill="#375F43"/>
+  <path d="M625 415C655 330 755 325 775 395C795 465 685 485 625 415Z" fill="#21402B"/>
+  <path d="M240 585C170 545 170 455 235 450C300 445 315 535 240 585Z" fill="#375F43"/>
+  <path d="M510 660C580 610 675 645 660 720C645 795 535 755 510 660Z" fill="#2B4E36"/>
+  <!-- Bell-shaped Jambu Air Fruits -->
+  <path d="M570 495C595 495 612 525 630 570C652 625 630 675 570 675C510 675 488 625 510 570C528 525 545 495 570 495Z" fill="url(#jambu-fruit)"/>
+  <path d="M650 530C672 530 688 555 702 592C720 638 702 680 650 680C598 680 580 638 598 592C612 555 628 530 650 530Z" fill="url(#jambu-fruit)"/>
+  <path d="M310 655C335 655 352 685 370 730C392 785 370 835 310 835C250 835 228 785 250 730C268 685 285 655 310 655Z" fill="url(#jambu-fruit)"/>
+  <ellipse cx="545" cy="595" rx="14" ry="30" transform="rotate(-12 545 595)" fill="#F7A7AB" opacity="0.4"/>
+  <ellipse cx="285" cy="755" rx="14" ry="30" transform="rotate(-12 285 755)" fill="#F7A7AB" opacity="0.4"/>
+  <rect x="44" y="44" width="812" height="1012" rx="28" stroke="#21402B" stroke-opacity="0.16" stroke-width="1.5"/>
+</svg>
