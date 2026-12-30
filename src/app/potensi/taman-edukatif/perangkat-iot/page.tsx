@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, Cpu, Shield } from "lucide-react";
@@ -7,12 +6,15 @@ import { SplitHeadline } from "@/components/animations/SplitHeadline";
 import { RevealMedia } from "@/components/animations/RevealMedia";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { QrCodeCard } from "@/components/ui/QrCodeCard";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Perangkat IoT (IOT-001) — Taman Edukatif",
   description:
     "Informasi kotak penyimpanan perangkat IoT sistem Smart Irrigation di Taman Edukatif Dusun Princi: fungsi, komponen utama, dan cara kerja umum.",
-};
+  path: "/potensi/taman-edukatif/perangkat-iot",
+  image: "/images/taman-edukatif.jpg",
+});
 
 export default function PerangkatIotPage() {
   const perangkat = perangkatIotList[0];

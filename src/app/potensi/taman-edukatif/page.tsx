@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, QrCode, Sprout } from "lucide-react";
@@ -8,12 +7,15 @@ import { RevealMedia } from "@/components/animations/RevealMedia";
 import { AbstractBlob } from "@/components/animations/AbstractBlobs";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { QrCodeCard } from "@/components/ui/QrCodeCard";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Taman Edukatif — QR Code & Smart Irrigation",
   description:
     "Dokumentasi Taman Edukatif Dusun Princi: koleksi tanaman edukatif, sistem Smart Irrigation, kotak perangkat IoT, dan integrasi QR Code lapangan.",
-};
+  path: "/potensi/taman-edukatif",
+  image: tamanEdukatifOverview.gambarUtama,
+});
 
 export default function TamanEdukatifPage() {
   return (

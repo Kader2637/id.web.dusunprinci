@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, QrCode } from "lucide-react";
@@ -7,12 +6,15 @@ import { SplitHeadline } from "@/components/animations/SplitHeadline";
 import { RevealMedia } from "@/components/animations/RevealMedia";
 import { AbstractBlob } from "@/components/animations/AbstractBlobs";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Potensi Dusun",
   description:
     "Eksplorasi seluruh potensi Dusun Princi: Taman Edukatif terintegrasi QR Code, Pertanian, Peternakan, UMKM, Lingkungan, dan Sosial Budaya.",
-};
+  path: "/potensi",
+  image: "/images/taman-edukatif.jpg",
+});
 
 export default function PotensiPage() {
   return (

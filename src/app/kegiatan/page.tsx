@@ -1,15 +1,17 @@
-import type { Metadata } from "next";
 import { kegiatanList } from "@/data/kegiatan";
 import { SplitHeadline } from "@/components/animations/SplitHeadline";
 import { AbstractBlob } from "@/components/animations/AbstractBlobs";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { KegiatanListClient } from "@/components/sections/KegiatanListClient";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Kegiatan Masyarakat",
   description:
     "Dokumentasi aktivitas komunitas, gotong royong, diskusi lapangan, dan musyawarah warga Dusun Princi.",
-};
+  path: "/kegiatan",
+  image: "/images/crop-kegiatan.jpg",
+});
 
 export default function KegiatanPage() {
   return (

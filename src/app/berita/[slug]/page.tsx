@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, Clock, User } from "luci
 import { beritaList, getBeritaBySlug } from "@/data/berita";
 import { SplitHeadline } from "@/components/animations/SplitHeadline";
 import { RevealMedia } from "@/components/animations/RevealMedia";
+import { createPageMetadata } from "@/lib/metadata";
 
 export async function generateStaticParams() {
   return beritaList.map((b) => ({ slug: b.slug }));
@@ -19,10 +20,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const berita = getBeritaBySlug(slug);
   if (!berita) return { title: "Berita Tidak Ditemukan" };
-  return {
+  return createPageMetadata({
     title: berita.judul,
     description: berita.ringkasan,
-  };
+    path: `/berita/${slug}`,
+    image: berita.gambar,
+    type: "article",
+  });
 }
 
 export default async function DetailBeritaPage({

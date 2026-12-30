@@ -6,6 +6,7 @@ import { ArrowLeft, Calendar, Clock, MapPin, Users } from "lucide-react";
 import { getKegiatanBySlug, kegiatanList } from "@/data/kegiatan";
 import { SplitHeadline } from "@/components/animations/SplitHeadline";
 import { RevealMedia } from "@/components/animations/RevealMedia";
+import { createPageMetadata } from "@/lib/metadata";
 
 export async function generateStaticParams() {
   return kegiatanList.map((k) => ({ slug: k.slug }));
@@ -19,10 +20,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const kegiatan = getKegiatanBySlug(slug);
   if (!kegiatan) return { title: "Kegiatan Tidak Ditemukan" };
-  return {
+  return createPageMetadata({
     title: `${kegiatan.nama} — Kegiatan`,
     description: kegiatan.deskripsiSingkat,
-  };
+    path: `/kegiatan/${slug}`,
+    image: kegiatan.gambar,
+    type: "article",
+  });
 }
 
 export default async function DetailKegiatanPage({

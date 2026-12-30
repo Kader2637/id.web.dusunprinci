@@ -7,6 +7,7 @@ import { SplitHeadline } from "@/components/animations/SplitHeadline";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { QrCodeCard } from "@/components/ui/QrCodeCard";
 import { TanamanGalleryClient } from "@/components/ui/TanamanGalleryClient";
+import { createPageMetadata } from "@/lib/metadata";
 
 export async function generateStaticParams() {
   return tanamanList.map((plant) => ({ slug: plant.slug }));
@@ -20,10 +21,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const plant = getTanamanBySlug(slug);
   if (!plant) return { title: "Tanaman Tidak Ditemukan" };
-  return {
+  return createPageMetadata({
     title: `${plant.nama} (${plant.id}) — Taman Edukatif`,
     description: plant.deskripsiSingkat,
-  };
+    path: `/potensi/taman-edukatif/${slug}`,
+    image: plant.gambar,
+  });
 }
 
 export default async function DetailTanamanPage({

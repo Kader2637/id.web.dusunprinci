@@ -7,6 +7,7 @@ import { getPotensiBySlug, potensiList } from "@/data/potensi";
 import { SplitHeadline } from "@/components/animations/SplitHeadline";
 import { RevealMedia } from "@/components/animations/RevealMedia";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { createPageMetadata } from "@/lib/metadata";
 
 export async function generateStaticParams() {
   return potensiList
@@ -22,10 +23,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const item = getPotensiBySlug(slug);
   if (!item) return { title: "Potensi Tidak Ditemukan" };
-  return {
+  return createPageMetadata({
     title: `${item.nama} — Potensi Dusun`,
     description: item.ringkasan,
-  };
+    path: `/potensi/${slug}`,
+    image: item.gambar,
+  });
 }
 
 export default async function DetailPotensiPage({

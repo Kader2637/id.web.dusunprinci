@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, Droplets, Info, Smartphone } from "lucide-react";
@@ -7,12 +6,15 @@ import { SplitHeadline } from "@/components/animations/SplitHeadline";
 import { RevealMedia } from "@/components/animations/RevealMedia";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { QrCodeCard } from "@/components/ui/QrCodeCard";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Smart Irrigation (SIR-001) — Taman Edukatif",
   description:
     "Penjelasan cara kerja sistem penyiraman tanaman otomatis berbasis kelembapan tanah dan kendali manual di Taman Edukatif Dusun Princi.",
-};
+  path: "/potensi/taman-edukatif/smart-irrigation",
+  image: smartIrrigationDetail.gambar,
+});
 
 export default function SmartIrrigationPage() {
   return (

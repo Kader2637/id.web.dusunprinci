@@ -1,15 +1,17 @@
-import type { Metadata } from "next";
 import { galeriList } from "@/data/galeri";
 import { SplitHeadline } from "@/components/animations/SplitHeadline";
 import { AbstractBlob } from "@/components/animations/AbstractBlobs";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { GaleriClient } from "@/components/sections/GaleriClient";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Galeri Dusun",
   description:
     "Galeri visual lingkungan Dusun Princi, Taman Edukatif, pertanian, peternakan, UMKM, dan kegiatan masyarakat.",
-};
+  path: "/galeri",
+  image: "/images/hero-dusun.jpg",
+});
 
 export default function GaleriPage() {
   return (

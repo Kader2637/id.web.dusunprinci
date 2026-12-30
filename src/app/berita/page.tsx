@@ -1,15 +1,17 @@
-import type { Metadata } from "next";
 import { beritaList } from "@/data/berita";
 import { SplitHeadline } from "@/components/animations/SplitHeadline";
 import { AbstractBlob } from "@/components/animations/AbstractBlobs";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { BeritaListClient } from "@/components/sections/BeritaListClient";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Berita Dusun",
   description:
     "Kabar terbaru, catatan inovasi Taman Edukatif, teknologi Smart Irrigation, dan perkembangan potensi warga Dusun Princi.",
-};
+  path: "/berita",
+  image: "/images/taman-edukatif.jpg",
+});
 
 export default function BeritaPage() {
   return (

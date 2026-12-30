@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, BookOpen, QrCode } from "lucide-react";
@@ -7,12 +6,15 @@ import { SplitHeadline } from "@/components/animations/SplitHeadline";
 import { RevealMedia } from "@/components/animations/RevealMedia";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { QrCodeCard } from "@/components/ui/QrCodeCard";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Papan Informasi Edukasi (EDU-001) — Taman Edukatif",
   description:
     "Panduan penggunaan QR Code dan indeks objek lapangan di Taman Edukatif Dusun Princi.",
-};
+  path: "/potensi/taman-edukatif/papan-informasi",
+  image: "/images/crop-intro.jpg",
+});
 
 export default function PapanInformasiPage() {
   return (

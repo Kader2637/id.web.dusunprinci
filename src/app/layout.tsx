@@ -27,11 +27,35 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.baseUrl),
   title: {
     default: `${siteConfig.namaDusun} — Profil Wilayah & Taman Edukatif QR`,
     template: `%s | ${siteConfig.namaDusun}`,
   },
   description: siteConfig.deskripsiSingkat,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    url: "/",
+    siteName: siteConfig.namaDusun,
+    title: `${siteConfig.namaDusun} — Profil Wilayah & Taman Edukatif QR`,
+    description: siteConfig.deskripsiSingkat,
+    images: [
+      {
+        url: "/images/hero-dusun.jpg",
+        alt: "Lanskap desa Dusun Princi",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.namaDusun} — Profil Wilayah & Taman Edukatif QR`,
+    description: siteConfig.deskripsiSingkat,
+    images: ["/images/hero-dusun.jpg"],
+  },
   keywords: [
     "Dusun Princi",
     "Profil Dusun",

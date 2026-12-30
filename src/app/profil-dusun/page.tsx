@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { Compass, MapPin, ShieldCheck, Users } from "lucide-react";
 import { profilData } from "@/data/profil";
@@ -9,12 +8,15 @@ import { AnimatedCounter } from "@/components/animations/AnimatedCounter";
 import { AbstractBlob } from "@/components/animations/AbstractBlobs";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { MagneticButton } from "@/components/animations/MagneticButton";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Profil Dusun",
   description:
     "Informasi sejarah, letak geografis, batas wilayah, statistik kependudukan, struktur pengelola, dan visi misi Dusun Princi.",
-};
+  path: "/profil-dusun",
+  image: "/images/hero-dusun.jpg",
+});
 
 export default function ProfilDusunPage() {
   return (

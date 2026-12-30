@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone, QrCode, Users } from "lucide-react";
 import { siteConfig } from "@/data/site";
@@ -6,12 +5,15 @@ import { profilData } from "@/data/profil";
 import { SplitHeadline } from "@/components/animations/SplitHeadline";
 import { AbstractBlob } from "@/components/animations/AbstractBlobs";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Kontak & Lokasi",
   description:
     "Informasi alamat, kontak pengelola, struktur pemerintahan dusun, dan peta lokasi Dusun Princi.",
-};
+  path: "/kontak",
+  image: "/images/hero-dusun.jpg",
+});
 
 export default function KontakPage() {
   return (
