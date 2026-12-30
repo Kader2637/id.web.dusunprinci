@@ -153,14 +153,15 @@ export function HomeHero() {
           <span className="font-mono tracking-[0.16em] uppercase">
             00 / {siteConfig.namaDusun}
           </span>
-          <TypingSubtitle
-            phrases={[
-              "taman edukatif & smart irrigation",
-              "pekarangan, kebun, dan umkm warga",
-              "informasi tanaman berbasis qr code",
-            ]}
-            className="hidden sm:inline-flex"
-          />
+          <div className="hidden sm:block">
+            <TypingSubtitle
+              phrases={[
+                "taman edukatif & smart irrigation",
+                "pekarangan, kebun, dan umkm warga",
+                "informasi tanaman berbasis qr code",
+              ]}
+            />
+          </div>
         </div>
       </div>
 
