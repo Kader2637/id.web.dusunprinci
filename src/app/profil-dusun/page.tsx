@@ -39,7 +39,7 @@ export default function ProfilDusunPage() {
   const summaryMetrics = [
     { label: "Bidang potensi", value: potensiList.length },
     { label: "Titik QR Taman", value: objekTamanList.length },
-    { label: "Dokumentasi foto", value: galeriList.length },
+    { label: "Arsip galeri", value: galeriList.length },
     { label: "Catatan berita", value: beritaList.length },
   ];
   const landUse = profilData.geografis.karakteristik.find(
@@ -176,7 +176,7 @@ export default function ProfilDusunPage() {
               <figure className="relative overflow-hidden rounded-2xl bg-bg-secondary">
                 <div className="relative aspect-[16/10]">
                   <Image
-                    src="/images/taman-edukatif.jpg"
+                    src={tamanEdukatifOverview.gambarUtama}
                     alt="Taman Edukatif Dusun Princi"
                     fill
                     sizes="(max-width: 1023px) 100vw, 58vw"
