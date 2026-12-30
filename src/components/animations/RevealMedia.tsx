@@ -13,6 +13,7 @@ interface RevealMediaProps {
   parallax?: boolean;
   triggerOnMount?: boolean;
   delay?: number;
+  revealDuration?: number;
   scaleOnScroll?: boolean;
 }
 
@@ -22,6 +23,7 @@ export function RevealMedia({
   parallax = false,
   triggerOnMount = false,
   delay = 0.1,
+  revealDuration = 1.35,
   scaleOnScroll = false,
 }: RevealMediaProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -59,7 +61,7 @@ export function RevealMedia({
       const revealVars: gsap.TweenVars = {
         clipPath: "inset(0% 0% 0% 0%)",
         opacity: 1,
-        duration: 1.35,
+        duration: revealDuration,
         delay,
         ease: "power3.out",
       };
@@ -106,7 +108,10 @@ export function RevealMedia({
         );
       }
     },
-    { scope: wrapperRef, dependencies: [parallax, triggerOnMount, delay, scaleOnScroll] }
+    {
+      scope: wrapperRef,
+      dependencies: [parallax, triggerOnMount, delay, revealDuration, scaleOnScroll],
+    }
   );
 
   return (

@@ -97,6 +97,7 @@ export default async function DetailPotensiPage({
                 alt={item.nama}
                 width={900}
                 height={810}
+                sizes="(max-width: 1023px) 100vw, 42vw"
                 className="h-full w-full object-cover"
               />
             </RevealMedia>

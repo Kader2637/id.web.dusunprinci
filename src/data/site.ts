@@ -10,7 +10,7 @@ export const siteConfig = {
   tagline: "Catatan wilayah, kebun warga, dan Taman Edukatif.",
   deskripsiSingkat:
     "Website informasi Dusun Princi berisi profil wilayah, potensi kebun dan UMKM, kabar warga, serta panduan tanaman di Taman Edukatif berbasis QR Code.",
-  baseUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://dusunprinci.web.id",
+  baseUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://dusunprinci.vercel.app",
   identitasWilayah: {
     dusun: "Dusun Princi",
     desa: "[Placeholder: Nama Desa]",

@@ -114,7 +114,7 @@ npm start
 Website dapat dijalankan tanpa file environment tambahan. Untuk mengganti URL dasar website—misalnya untuk metadata dan QR Code—buat `.env.local`:
 
 ```env
-NEXT_PUBLIC_SITE_URL=https://domain-anda.example
+NEXT_PUBLIC_SITE_URL=https://dusunprinci.vercel.app
 ```
 
 ## 🗂️ Struktur project

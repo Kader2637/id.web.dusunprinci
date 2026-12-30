@@ -2,7 +2,7 @@ import QRCode from "qrcode";
 
 export async function generateQrDataUrl(url: string): Promise<string> {
   return QRCode.toDataURL(url, {
-    width: 640,
+    width: 320,
     margin: 2,
     errorCorrectionLevel: "H",
     color: {
@@ -41,7 +41,7 @@ export async function downloadPrintableQrPng(options: {
   canvas.height = height;
 
   const ctx = canvas.getContext("2d");
-  if (!ctx) return;
+  if (!ctx) throw new Error("Unable to create canvas context for QR download.");
 
   // Off-white warm paper card background
   ctx.fillStyle = "#F7F4EE";

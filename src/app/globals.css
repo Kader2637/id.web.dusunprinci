@@ -108,6 +108,75 @@ body {
   transform-origin: left center;
 }
 
+.home-hero-photo-drift {
+  animation: home-hero-photo-drift 48s ease-in-out -10s infinite alternate;
+  transform-origin: center;
+  will-change: transform;
+}
+
+@keyframes home-hero-photo-drift {
+  from {
+    transform: scale(1.015) translate3d(-1.2%, 0.35%, 0);
+  }
+  to {
+    transform: scale(1.045) translate3d(1.2%, -0.35%, 0);
+  }
+}
+
+.home-hero-mist {
+  animation: home-hero-mist-drift 22s ease-in-out infinite alternate;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.home-hero-mist--left {
+  animation-duration: 23s;
+  animation-delay: -9s;
+}
+
+.home-hero-mist--center {
+  animation-name: home-hero-mist-drift-reverse;
+  animation-duration: 27s;
+  animation-delay: -14s;
+}
+
+.home-hero-mist--right {
+  animation-duration: 20s;
+  animation-delay: -5s;
+}
+
+.hero-typing-caret {
+  animation: hero-typing-caret-blink 0.8s steps(1, end) infinite;
+}
+
+@keyframes home-hero-mist-drift {
+  from {
+    opacity: 0.08;
+    transform: translate3d(-34px, 12px, 0) scale(0.9);
+  }
+  to {
+    opacity: 0.2;
+    transform: translate3d(38px, -16px, 0) scale(1.14);
+  }
+}
+
+@keyframes home-hero-mist-drift-reverse {
+  from {
+    opacity: 0.08;
+    transform: translate3d(34px, 10px, 0) scale(0.9);
+  }
+  to {
+    opacity: 0.18;
+    transform: translate3d(-40px, -14px, 0) scale(1.12);
+  }
+}
+
+@keyframes hero-typing-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

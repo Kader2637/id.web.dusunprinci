@@ -37,6 +37,7 @@ export function HomeIntroductionSection() {
                 alt="Jalur setapak batu dan rumah warga di lingkungan hijau Dusun Princi"
                 width={900}
                 height={945}
+                sizes="(max-width: 1023px) 100vw, 50vw"
                 className="h-full w-full object-cover"
               />
             </RevealMedia>
@@ -168,6 +169,7 @@ export function HomeBeritaKegiatanSection() {
                     alt={leadNews.judul}
                     width={960}
                     height={630}
+                    sizes="(max-width: 1023px) 100vw, 55vw"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </RevealMedia>

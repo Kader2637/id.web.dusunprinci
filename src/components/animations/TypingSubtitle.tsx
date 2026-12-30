@@ -25,15 +25,15 @@ export function TypingSubtitle({ phrases, className = "" }: TypingSubtitleProps)
     if (!deleting && displayed.length < current.length) {
       timeout = setTimeout(() => {
         setDisplayed(current.slice(0, displayed.length + 1));
-      }, 42);
+      }, 62);
     } else if (!deleting && displayed.length === current.length) {
       timeout = setTimeout(() => {
         setDeleting(true);
-      }, 2400);
+      }, 2600);
     } else if (deleting && displayed.length > 0) {
       timeout = setTimeout(() => {
         setDisplayed(current.slice(0, displayed.length - 1));
-      }, 24);
+      }, 36);
     } else {
       setDeleting(false);
       setPhraseIndex((prev) => (prev + 1) % phrases.length);
@@ -43,9 +43,22 @@ export function TypingSubtitle({ phrases, className = "" }: TypingSubtitleProps)
   }, [displayed, deleting, phraseIndex, phrases]);
 
   return (
-    <span className={`inline-flex items-center font-mono text-xs sm:text-sm tracking-wider ${className}`}>
-      <span>{displayed}</span>
-      <span className="ml-1 inline-block h-3.5 w-[2px] animate-pulse bg-earth" aria-hidden="true" />
+    <span
+      className={`relative isolate inline-flex h-10 w-[22rem] max-w-[55vw] items-center gap-2.5 overflow-hidden rounded-full border border-[#F7F4EE]/20 bg-[#102118]/55 px-3.5 font-mono text-[10px] tracking-[0.1em] text-[#F7F4EE]/90 shadow-[0_10px_28px_rgba(0,0,0,0.16)] backdrop-blur-md sm:text-xs ${className}`}
+    >
+      <span
+        className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-[#F7F4EE]/[0.08] via-transparent to-[#E9DCC7]/[0.1]"
+        aria-hidden="true"
+      />
+      <span
+        className="relative z-10 h-1.5 w-1.5 shrink-0 rounded-full bg-earth-soft shadow-[0_0_10px_rgba(233,220,199,0.8)]"
+        aria-hidden="true"
+      />
+      <span className="relative z-10 min-w-0 flex-1 truncate">{displayed}</span>
+      <span
+        className="hero-typing-caret relative z-10 ml-0.5 inline-block h-3.5 w-[2px] shrink-0 rounded-full bg-earth-soft"
+        aria-hidden="true"
+      />
     </span>
   );
 }

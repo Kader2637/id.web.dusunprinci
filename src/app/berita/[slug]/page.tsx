@@ -90,6 +90,7 @@ export default async function DetailBeritaPage({
             width={1100}
             height={688}
             priority
+            sizes="(max-width: 896px) 100vw, 896px"
             className="h-full w-full object-cover"
           />
         </RevealMedia>

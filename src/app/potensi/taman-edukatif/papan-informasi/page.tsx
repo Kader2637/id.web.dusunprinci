@@ -69,6 +69,7 @@ export default function PapanInformasiPage() {
                 alt={papanInformasiDetail.nama}
                 width={900}
                 height={740}
+                sizes="(max-width: 1023px) 100vw, 50vw"
                 className="h-full w-full object-cover"
               />
             </RevealMedia>

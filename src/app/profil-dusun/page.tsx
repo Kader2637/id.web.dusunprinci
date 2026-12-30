@@ -49,6 +49,7 @@ export default function ProfilDusunPage() {
                   alt="Profil lingkungan Dusun Princi"
                   width={900}
                   height={675}
+                  sizes="(max-width: 1023px) 100vw, 42vw"
                   className="h-full w-full object-cover"
                 />
               </RevealMedia>
@@ -204,6 +205,7 @@ export default function ProfilDusunPage() {
                   alt="Kondisi lingkungan hijau Dusun Princi"
                   width={960}
                   height={660}
+                  sizes="(max-width: 1023px) 100vw, 50vw"
                   className="h-full w-full object-cover"
                 />
               </RevealMedia>

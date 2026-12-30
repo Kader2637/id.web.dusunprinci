@@ -64,13 +64,18 @@ export default function TamanEdukatifPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <RevealMedia triggerOnMount parallax className="organic-mask-1 aspect-[4/3.5] shadow-lg">
+              <RevealMedia
+                triggerOnMount
+                revealDuration={1.8}
+                className="organic-mask-1 aspect-[4/3.5] shadow-lg"
+              >
                 <Image
                   src={tamanEdukatifOverview.gambarUtama}
                   alt={tamanEdukatifOverview.nama}
                   width={960}
                   height={840}
                   priority
+                  sizes="(max-width: 1023px) 100vw, 50vw"
                   className="h-full w-full object-cover"
                 />
               </RevealMedia>
@@ -144,6 +149,7 @@ export default function TamanEdukatifPage() {
                           alt={objek.nama}
                           width={720}
                           height={495}
+                          sizes="(max-width: 1023px) 100vw, 42vw"
                           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                       </RevealMedia>

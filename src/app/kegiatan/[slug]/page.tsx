@@ -102,6 +102,7 @@ export default async function DetailKegiatanPage({
               width={1100}
               height={650}
               priority
+              sizes="(max-width: 1024px) 100vw, 1024px"
               className="h-full w-full object-cover"
             />
           </RevealMedia>

@@ -63,6 +63,7 @@ export default function SmartIrrigationPage() {
                 width={900}
                 height={740}
                 priority
+                sizes="(max-width: 1023px) 100vw, 50vw"
                 className="h-full w-full object-cover"
               />
             </RevealMedia>

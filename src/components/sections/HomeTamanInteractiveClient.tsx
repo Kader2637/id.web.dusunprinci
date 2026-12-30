@@ -132,6 +132,7 @@ export function HomeTamanInteractiveClient() {
                 alt="Kawasan Taman Edukatif Dusun Princi"
                 width={960}
                 height={1080}
+                sizes="(max-width: 1023px) 67vw, 40vw"
                 className="h-full w-full object-cover"
               />
             </RevealMedia>
@@ -143,7 +144,7 @@ export function HomeTamanInteractiveClient() {
                 src={active.image}
                 alt={active.title}
                 fill
-                sizes="300px"
+                sizes="(max-width: 640px) 33vw, (max-width: 1024px) 18vw, 12vw"
                 className="object-cover transition-opacity duration-300"
               />
             </div>

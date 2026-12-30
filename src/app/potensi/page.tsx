@@ -109,6 +109,7 @@ export default function PotensiPage() {
                         alt={item.nama}
                         width={960}
                         height={660}
+                        sizes="(max-width: 1023px) 100vw, 50vw"
                         className="h-full w-full object-cover"
                       />
                     </RevealMedia>
@@ -131,6 +132,7 @@ export default function PotensiPage() {
                       alt={item.nama}
                       width={860}
                       height={645}
+                      sizes="(max-width: 1023px) 100vw, 42vw"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   </RevealMedia>
