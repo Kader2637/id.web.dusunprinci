@@ -1,6 +1,4 @@
 import { beritaList } from "@/data/berita";
-import { SplitHeadline } from "@/components/animations/SplitHeadline";
-import { AbstractBlob } from "@/components/animations/AbstractBlobs";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { BeritaListClient } from "@/components/sections/BeritaListClient";
 import { createPageMetadata } from "@/lib/metadata";
@@ -15,24 +13,32 @@ export const metadata = createPageMetadata({
 
 export default function BeritaPage() {
   return (
-    <div className="pt-24 sm:pt-28 pb-24">
-      <section className="relative overflow-hidden pb-12">
-        <AbstractBlob
-          variant="sage"
-          className="absolute -right-24 -top-12 h-72 w-72 opacity-40"
-        />
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-          <SectionEyebrow code="03" label="Portal Informasi Wilayah" />
-          <SplitHeadline
-            as="h1"
-            triggerOnMount
-            text="Berita & Catatan Perkembangan Dusun Princi."
-            className="mt-4 max-w-4xl font-display text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
-          />
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-text-muted sm:text-lg">
-            Informasi terpilih mengenai penataan Taman Edukatif, penerapan irigasi terukur, serta
-            kegiatan produktif masyarakat dusun.
-          </p>
+    <div className="pb-24">
+      <section className="bg-bg-secondary/55 pb-12 pt-24 sm:pb-16 sm:pt-28">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <SectionEyebrow code="04" label="Portal Informasi Wilayah" />
+            <h1 className="mt-4 max-w-4xl font-display text-5xl font-medium leading-[0.98] tracking-tight text-text-primary sm:text-6xl lg:text-7xl">
+              Berita dari
+              <br />
+              <span className="text-forest">Dusun Princi.</span>
+            </h1>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-text-muted sm:text-lg">
+              Kabar, program warga, dan perkembangan potensi lokal dirangkum dalam satu ruang
+              informasi.
+            </p>
+          </div>
+          <div className="border-t border-text-primary/15 pt-5 lg:col-span-4 lg:border-l lg:border-t-0 lg:pb-1 lg:pl-8 lg:pt-0">
+            <p className="font-display text-4xl font-medium text-forest">
+              {String(beritaList.length).padStart(2, "0")}
+            </p>
+            <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-text-muted">
+              Catatan berita
+            </p>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-text-muted">
+              Pilih kategori untuk menelusuri artikel berdasarkan topiknya.
+            </p>
+          </div>
         </div>
       </section>
 

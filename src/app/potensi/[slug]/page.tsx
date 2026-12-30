@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, CheckCircle2, MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { getPotensiBySlug, potensiList } from "@/data/potensi";
-import { SplitHeadline } from "@/components/animations/SplitHeadline";
-import { RevealMedia } from "@/components/animations/RevealMedia";
-import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { createPageMetadata } from "@/lib/metadata";
+import { isPlaceholder, valueOrFallback } from "@/lib/placeholders";
+import { PotensiDetailHero } from "@/components/potensi/PotensiDetailHero";
 
 export async function generateStaticParams() {
   return potensiList
@@ -44,107 +43,155 @@ export default async function DetailPotensiPage({
   const item = getPotensiBySlug(slug);
   if (!item) notFound();
 
-  const otherPotensi = potensiList.filter((p) => p.slug !== item.slug).slice(0, 3);
+  const otherPotensi = potensiList
+    .filter((potensi) => potensi.slug !== item.slug)
+    .slice(0, 3);
+  const verifiedDescriptions = item.deskripsi.filter((paragraph) => !isPlaceholder(paragraph));
 
   return (
-    <div className="pt-24 sm:pt-28 pb-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <Link
-          href="/potensi"
-          className="inline-flex items-center gap-2 rounded-full border border-text-primary/15 px-4 py-2 text-xs font-medium text-text-muted transition-colors hover:border-forest hover:text-forest"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          <span>Kembali ke Potensi Dusun</span>
-        </Link>
+    <div>
+      <PotensiDetailHero
+        image={item.gambar}
+        imageAlt={`${item.nama} di Dusun Princi`}
+        eyebrow={`${item.nomor} / ${item.kategori}`}
+        title={item.nama}
+        description={item.ringkasan}
+        meta={
+          <span className="inline-flex items-center gap-2">
+            <MapPin className="h-4 w-4 shrink-0 text-forest" />
+            {valueOrFallback(item.lokasi, "Lokasi belum diperbarui")}
+          </span>
+        }
+        backHref="/potensi"
+        backLabel="Semua potensi"
+      />
 
-        <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-7">
-            <SectionEyebrow code={item.nomor} label={item.kategori} />
-            <SplitHeadline
-              as="h1"
-              triggerOnMount
-              text={item.nama}
-              className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl"
-            />
-            <div className="mt-4 inline-flex items-center gap-2 text-sm text-text-muted">
-              <MapPin className="h-4 w-4 text-forest" />
-              <span>{item.lokasi}</span>
-            </div>
-
-            <div className="mt-8 space-y-4 text-base leading-relaxed text-text-muted sm:text-lg">
-              {item.deskripsi.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-
-            <div className="mt-10 rounded-3xl border border-text-primary/10 bg-bg-surface p-6 sm:p-8">
-              <h2 className="font-display text-2xl font-medium">Poin Utama & Praktik Lapangan</h2>
-              <ul className="mt-4 space-y-3">
-                {item.highlights.map((hl) => (
-                  <li key={hl} className="flex items-start gap-3 text-sm text-text-primary sm:text-base">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-forest" />
-                    <span>{hl}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="space-y-6 lg:col-span-5">
-            <RevealMedia triggerOnMount className="organic-mask-1 aspect-[4/3.6] bg-bg-secondary shadow-md">
-              <Image
-                src={item.gambar}
-                alt={item.nama}
-                width={900}
-                height={810}
-                sizes="(max-width: 1023px) 100vw, 42vw"
-                className="h-full w-full object-cover"
-              />
-            </RevealMedia>
-
-            <div className="rounded-3xl border border-text-primary/10 bg-bg-secondary/75 p-6">
-              <p className="font-mono text-xs uppercase tracking-widest text-forest">
-                Informasi Pendukung
+      <section id="detail-content" className="scroll-mt-28 py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-7">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-forest">
+                Tentang potensi
               </p>
-              <dl className="mt-4 divide-y divide-text-primary/10">
-                {item.informasiPendukung.map((info) => (
-                  <div key={info.label} className="py-3 first:pt-0 last:pb-0">
-                    <dt className="font-mono text-[11px] uppercase tracking-wider text-text-muted">
-                      {info.label}
-                    </dt>
-                    <dd className="mt-1 text-sm font-medium text-text-primary">{info.nilai}</dd>
-                  </div>
+              <h2 className="mt-4 font-display text-3xl font-medium leading-tight tracking-tight text-text-primary sm:text-4xl">
+                {item.nama} di kehidupan Dusun Princi
+              </h2>
+              <div className="mt-5 space-y-4 text-base leading-relaxed text-text-muted">
+                {verifiedDescriptions.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
                 ))}
-              </dl>
+                {verifiedDescriptions.length < item.deskripsi.length && (
+                  <p className="text-sm">
+                    Informasi rinci lainnya menunggu pemutakhiran data.
+                  </p>
+                )}
+                {verifiedDescriptions.length === 0 && (
+                  <p>
+                    Informasi mengenai potensi ini akan ditambahkan setelah data yang terverifikasi
+                    tersedia.
+                  </p>
+                )}
+              </div>
+
+              <div className="mt-12">
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-forest">
+                  Praktik & kontribusi
+                </p>
+                <ol className="mt-4 border-t border-text-primary/15">
+                  {item.highlights.map((highlight, index) => (
+                    <li
+                      key={highlight}
+                      className="grid grid-cols-[2.5rem_1fr] gap-3 border-b border-text-primary/15 py-4 text-sm leading-relaxed text-text-primary sm:text-base"
+                    >
+                      <span className="font-mono text-[10px] text-sage">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             </div>
+
+            <aside className="lg:col-span-5 lg:pt-1">
+              <div className="border-t-2 border-forest pt-5">
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-forest">
+                  Informasi lapangan
+                </p>
+                <dl className="mt-4 divide-y divide-text-primary/12">
+                  {item.informasiPendukung.map((info) => (
+                    <div key={info.label} className="py-4 first:pt-0">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-text-muted">
+                        {info.label}
+                      </dt>
+                      <dd className="mt-1.5 text-sm font-medium leading-relaxed text-text-primary">
+                        {valueOrFallback(info.nilai, "Menunggu pembaruan data")}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </aside>
           </div>
         </div>
+      </section>
 
-        {/* Potensi Lainnya */}
-        <section className="mt-20 border-t border-text-primary/12 pt-14">
-          <h2 className="font-display text-2xl font-medium sm:text-3xl">
-            Eksplorasi Potensi Lainnya
-          </h2>
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {otherPotensi.map((p) => (
-              <Link
-                key={p.id}
-                href={`/potensi/${p.slug}`}
-                className="group rounded-3xl border border-text-primary/10 bg-bg-surface p-5 transition-all hover:-translate-y-1 hover:shadow-md"
-              >
-                <div className="flex items-center justify-between font-mono text-xs text-sage">
-                  <span>{p.nomor}</span>
-                  <ArrowUpRight className="h-4 w-4 text-text-muted group-hover:text-forest" />
-                </div>
-                <h3 className="mt-3 font-display text-xl font-medium group-hover:text-forest">
-                  {p.nama}
-                </h3>
-                <p className="mt-2 line-clamp-2 text-sm text-text-muted">{p.ringkasan}</p>
-              </Link>
-            ))}
+      <section className="bg-bg-secondary/70 py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="mb-8 flex items-end justify-between gap-5">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-forest">
+                Temukan lainnya
+              </p>
+              <h2 className="mt-3 font-display text-2xl font-medium tracking-tight text-text-primary sm:text-3xl">
+                Potensi Dusun Princi
+              </h2>
+            </div>
+            <Link
+              href="/potensi"
+              className="group hidden items-center gap-2 text-sm font-medium text-forest sm:inline-flex"
+            >
+              Semua potensi
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
           </div>
-        </section>
-      </div>
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+            {otherPotensi.map((potensi) => {
+              const href = potensi.isTamanEdukatif
+                ? "/potensi/taman-edukatif"
+                : `/potensi/${potensi.slug}`;
+
+              return (
+                <Link
+                  key={potensi.id}
+                  href={href}
+                  className="group flex items-center gap-4 border-t border-text-primary/15 py-4"
+                >
+                  <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-bg-surface sm:h-20 sm:w-24">
+                    <Image
+                      src={potensi.gambar}
+                      alt=""
+                      fill
+                      sizes="96px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-sage">
+                      {potensi.nomor} / {potensi.kategori}
+                    </p>
+                    <h3 className="mt-1 font-display text-lg font-medium text-text-primary transition-colors group-hover:text-forest">
+                      {potensi.nama}
+                    </h3>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

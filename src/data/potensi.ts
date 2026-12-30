@@ -62,8 +62,8 @@ export const potensiList: PotensiItem[] = [
       "Sektor pertanian dan perkebunan merupakan tulang punggung aktivitas ekonomi masyarakat Dusun Princi. Lahan pekarangan dan tegalan dimanfaatkan secara bertahap dengan pola tanam yang menyesuaikan musim.",
       "[Placeholder: Detail luasan lahan, komoditas unggulan musiman, serta hasil panen tahunan kelompok tani dapat dilengkapi sesuai data monografi Dusun Princi.]",
     ],
-    gambar: "/images/crop-pertanian.jpg",
-    galeri: ["/images/crop-pertanian.jpg", "/images/hero-dusun.jpg"],
+    gambar: "/images/potensi-pertanian.svg",
+    galeri: ["/images/potensi-pertanian.svg", "/images/crop-pertanian.jpg"],
     lokasi: "[Placeholder: Area Lahan Pertanian Dusun Princi]",
     informasiPendukung: [
       { label: "Pengelola", nilai: "Kelompok Tani Dusun Princi" },
@@ -88,8 +88,8 @@ export const potensiList: PotensiItem[] = [
       "Kegiatan peternakan di Dusun Princi dijalankan oleh warga secara mandiri maupun berkelompok sebagai penopang ekonomi keluarga sekaligus pemasok bahan baku pupuk organik bagi lahan kebun.",
       "[Placeholder: Jenis ternak utama, jumlah populasi ternak, serta kelompok ternak aktif dapat diperbarui di sini.]",
     ],
-    gambar: "/images/crop-intro.jpg",
-    galeri: ["/images/crop-intro.jpg", "/images/crop-pertanian.jpg"],
+    gambar: "/images/potensi-peternakan.svg",
+    galeri: ["/images/potensi-peternakan.svg", "/images/crop-intro.jpg"],
     lokasi: "[Placeholder: Zona Kandang Terpadu / Pekarangan Warga]",
     informasiPendukung: [
       { label: "Skala Usaha", nilai: "Peternakan Rakyat Skala Keluarga" },
@@ -114,8 +114,8 @@ export const potensiList: PotensiItem[] = [
       "Pelaku UMKM di Dusun Princi mengembangkan berbagai produk olahan berbasis bahan baku lokal, mulai dari pangan rumahan hingga kerajinan tangan ramah lingkungan.",
       "[Placeholder: Daftar nama unit usaha UMKM, varian produk unggulan, serta informasi pemesanan langsung dapat ditambahkan pada data ini.]",
     ],
-    gambar: "/images/crop-kegiatan.jpg",
-    galeri: ["/images/crop-kegiatan.jpg", "/images/taman-edukatif.jpg"],
+    gambar: "/images/potensi-umkm.svg",
+    galeri: ["/images/potensi-umkm.svg", "/images/crop-kegiatan.jpg"],
     lokasi: "Rumah Produksi Warga Dusun Princi",
     informasiPendukung: [
       { label: "Kategori Produk", nilai: "Olahan Pangan & Kerajinan Lokal" },
@@ -166,8 +166,8 @@ export const potensiList: PotensiItem[] = [
       "Selain potensi fisik dan ekonomi, kekuatan utama Dusun Princi terletak pada kohesi sosial warganya. Tradisi gotong royong dan musyawarah terus dijaga untuk merawat fasilitas bersama, termasuk Taman Edukatif.",
       "[Placeholder: Informasi kesenian tradisional, kelompok pemuda, atau agenda budaya tahunan dusun dapat ditambahkan di sini.]",
     ],
-    gambar: "/images/crop-kegiatan.jpg",
-    galeri: ["/images/crop-kegiatan.jpg", "/images/taman-edukatif.jpg"],
+    gambar: "/images/kegiatan-gotong-royong.svg",
+    galeri: ["/images/kegiatan-gotong-royong.svg", "/images/crop-kegiatan.jpg"],
     lokasi: "Balai & Ruang Komunitas Dusun Princi",
     informasiPendukung: [
       { label: "Nilai Utama", nilai: "Gotong Royong & Musyawarah" },

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Droplets, Leaf, Sparkles, SunMedium } from "lucide-react";
+import { ArrowLeft, ArrowRight, Droplets, Leaf } from "lucide-react";
 import { getTanamanBySlug, tanamanList } from "@/data/tanaman";
-import { SplitHeadline } from "@/components/animations/SplitHeadline";
+import { PotensiDetailHero } from "@/components/potensi/PotensiDetailHero";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { QrCodeCard } from "@/components/ui/QrCodeCard";
 import { TanamanGalleryClient } from "@/components/ui/TanamanGalleryClient";
@@ -40,153 +40,135 @@ export default async function DetailTanamanPage({
 
   const currentIdx = tanamanList.findIndex((p) => p.slug === plant.slug);
   const nextPlant = tanamanList[(currentIdx + 1) % tanamanList.length];
+  const galleryImages = plant.galeri.filter((image) => image !== plant.gambar);
 
   return (
-    <div className="pt-22 sm:pt-28 pb-24">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        {/* Top Mobile-Optimized Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link
-            href="/potensi/taman-edukatif"
-            className="inline-flex items-center gap-2 rounded-full border border-text-primary/15 bg-bg-surface px-4 py-2 text-xs font-medium text-text-primary transition-colors hover:border-forest hover:text-forest"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Kembali ke Taman Edukatif</span>
-          </Link>
+    <div className="pb-24">
+      <PotensiDetailHero
+        image={plant.gambar}
+        imageAlt={plant.nama}
+        eyebrow={`${plant.id} / ${plant.zona}`}
+        title={plant.nama}
+        subtitle={plant.namaIlmiah}
+        description={plant.deskripsiSingkat}
+        meta={<span className="font-mono text-xs uppercase tracking-wider">{plant.kode} • Famili {plant.famili}</span>}
+        backHref="/potensi/taman-edukatif"
+        backLabel="Taman Edukatif"
+        scrollLabel="Jelajahi tanaman"
+      />
 
-          <div className="flex items-center gap-2">
-            <span className="rounded-full bg-forest px-4 py-1.5 font-mono text-xs font-bold tracking-wider text-[#F7F4EE]">
-              {plant.id}
-            </span>
-            <span className="hidden rounded-full bg-sage-soft/75 px-3 py-1.5 font-mono text-xs text-forest sm:inline-block">
-              {plant.kode}
-            </span>
-          </div>
-        </div>
+      <div id="detail-content" className="scroll-mt-24">
+        <section className="py-20 sm:py-28">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+              {galleryImages.length > 0 && (
+                <div className="lg:col-span-5">
+                  <TanamanGalleryClient nama={plant.nama} images={galleryImages} />
+                </div>
+              )}
+              <div className={galleryImages.length > 0 ? "lg:col-span-7" : "lg:col-span-12"}>
+                <SectionEyebrow code="01" label="Mengenal Tanaman" />
+                <div className="mt-6 space-y-4 text-base leading-relaxed text-text-muted">
+                  {plant.deskripsi.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
 
-        {/* Main Content Split */}
-        <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-          {/* Interactive Photo Gallery */}
-          <div className="lg:col-span-5">
-            <TanamanGalleryClient nama={plant.nama} images={plant.galeri} />
-          </div>
-
-          {/* Botanical Information */}
-          <div className="lg:col-span-7">
-            <SectionEyebrow code={plant.id} label={plant.zona} />
-            <SplitHeadline
-              as="h1"
-              triggerOnMount
-              text={plant.nama}
-              className="mt-3 font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl"
-            />
-            <p className="mt-2 font-display text-lg italic text-text-muted sm:text-xl">
-              {plant.namaIlmiah} — <span className="not-italic text-sm font-mono text-forest">Famili {plant.famili}</span>
-            </p>
-
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-text-muted">
-              {plant.deskripsi.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-
-            {/* Karakteristik */}
-            <div className="mt-8 rounded-3xl border border-text-primary/10 bg-bg-surface p-6">
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-forest">
-                <Leaf className="h-4 w-4" />
-                <span>Karakteristik Botani</span>
+                <div className="mt-10 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-forest">
+                  <Leaf className="h-4 w-4" />
+                  <span>Karakteristik Botani</span>
+                </div>
+                <dl className="mt-4 divide-y divide-text-primary/10 border-y border-text-primary/10">
+                  {plant.karakteristik.map((item) => (
+                    <div
+                      key={item.label}
+                      className="grid gap-1 py-4 sm:grid-cols-[minmax(8rem,0.7fr)_1.3fr] sm:gap-6"
+                    >
+                      <dt className="font-mono text-[11px] uppercase tracking-wider text-text-muted">
+                        {item.label}
+                      </dt>
+                      <dd className="text-sm leading-relaxed text-text-primary">{item.nilai}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
-              <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {plant.karakteristik.map((kar) => (
-                  <div key={kar.label} className="rounded-2xl bg-bg-secondary/65 p-3.5">
-                    <dt className="font-mono text-[11px] uppercase tracking-wider text-text-muted">
-                      {kar.label}
-                    </dt>
-                    <dd className="mt-1 text-sm font-medium text-text-primary">{kar.nilai}</dd>
-                  </div>
-                ))}
-              </dl>
             </div>
+          </div>
+        </section>
 
-            {/* Manfaat */}
-            <div className="mt-6 rounded-3xl border border-text-primary/10 bg-bg-surface p-6">
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-forest">
-                <Sparkles className="h-4 w-4" />
-                <span>Manfaat Tanaman</span>
-              </div>
-              <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-text-primary">
-                {plant.manfaat.map((m) => (
-                  <li key={m} className="flex items-start gap-2.5">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-forest" />
-                    <span>{m}</span>
+        <section className="bg-bg-secondary/55 py-20 sm:py-28">
+          <div className="mx-auto grid max-w-7xl gap-16 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
+            <div>
+              <SectionEyebrow code="02" label="Nilai & Manfaat" />
+              <h2 className="mt-3 font-display text-3xl font-medium sm:text-4xl">
+                Peran tanaman bagi lingkungan dan warga.
+              </h2>
+              <ol className="mt-8 divide-y divide-text-primary/12">
+                {plant.manfaat.map((benefit, index) => (
+                  <li key={benefit} className="flex gap-4 py-4 text-sm leading-relaxed sm:text-base">
+                    <span className="font-mono text-xs text-forest/70">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span>{benefit}</span>
                   </li>
                 ))}
-              </ul>
+              </ol>
+            </div>
+
+            <div>
+              <SectionEyebrow code="03" label="Panduan Perawatan" />
+              <h2 className="mt-3 font-display text-3xl font-medium sm:text-4xl">
+                Pemeliharaan berkala.
+              </h2>
+              <div className="mt-8 divide-y divide-text-primary/12">
+                {plant.perawatan.map((item, index) => (
+                  <article key={item.judul} className="py-4">
+                    <p className="font-mono text-xs text-forest/70">
+                      {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="mt-2 font-medium text-text-primary">{item.judul}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-text-muted">{item.keterangan}</p>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* Informasi Perawatan & Penyiraman */}
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <section className="rounded-3xl border border-text-primary/10 bg-bg-secondary/65 p-6 sm:p-8 lg:col-span-7">
-            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-forest">
-              <SunMedium className="h-4 w-4" />
-              <span>Panduan Perawatan</span>
+        <section className="bg-forest py-20 text-[#F7F4EE] sm:py-24">
+          <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5">
+              <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-earth-soft">
+                <Droplets className="h-4 w-4" />
+                <span>Informasi Penyiraman</span>
+              </div>
+              <h2 className="mt-3 font-display text-3xl font-medium sm:text-4xl">
+                Kebutuhan air & Smart Irrigation.
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-[#F7F4EE]/75">
+                Informasi lapangan untuk membantu menjaga kondisi tanaman sesuai kebutuhan
+                pertumbuhannya.
+              </p>
             </div>
-            <h2 className="mt-2 font-display text-2xl font-medium">Pemeliharaan Berkala</h2>
-            <div className="mt-5 space-y-4">
-              {plant.perawatan.map((item) => (
-                <div
-                  key={item.judul}
-                  className="rounded-2xl border border-text-primary/8 bg-bg-surface p-4"
-                >
-                  <h3 className="font-medium text-text-primary">{item.judul}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-text-muted">{item.keterangan}</p>
+            <dl className="divide-y divide-[#F7F4EE]/15 lg:col-span-7">
+              {[
+                ["Kebutuhan air", plant.penyiraman.kebutuhanAir],
+                ["Kelembapan ideal", plant.penyiraman.kelembapanIdeal],
+                ["Pola Smart Irrigation", plant.penyiraman.jadwalSmartIrrigation],
+                ["Catatan lapangan", plant.penyiraman.catatanLapangan],
+              ].map(([label, value]) => (
+                <div key={label} className="grid gap-2 py-4 sm:grid-cols-[minmax(10rem,0.7fr)_1.3fr] sm:gap-6">
+                  <dt className="font-mono text-xs uppercase tracking-wider text-earth-soft">
+                    {label}
+                  </dt>
+                  <dd className="text-sm leading-relaxed text-[#F7F4EE]/90">{value}</dd>
                 </div>
               ))}
-            </div>
-          </section>
-
-          <section className="rounded-3xl bg-forest p-6 text-[#F7F4EE] sm:p-8 lg:col-span-5">
-            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-earth-soft">
-              <Droplets className="h-4 w-4" />
-              <span>Informasi Penyiraman</span>
-            </div>
-            <h2 className="mt-2 font-display text-2xl font-medium">
-              Kebutuhan Air & Smart Irrigation
-            </h2>
-
-            <dl className="mt-6 space-y-4 text-sm">
-              <div className="border-b border-[#F7F4EE]/15 pb-3">
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-earth-soft">
-                  Kebutuhan Air
-                </dt>
-                <dd className="mt-1 text-[#F7F4EE]/90">{plant.penyiraman.kebutuhanAir}</dd>
-              </div>
-              <div className="border-b border-[#F7F4EE]/15 pb-3">
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-earth-soft">
-                  Kelembapan Ideal
-                </dt>
-                <dd className="mt-1 font-medium text-[#F7F4EE]">{plant.penyiraman.kelembapanIdeal}</dd>
-              </div>
-              <div className="border-b border-[#F7F4EE]/15 pb-3">
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-earth-soft">
-                  Pola Smart Irrigation
-                </dt>
-                <dd className="mt-1 text-[#F7F4EE]/90">{plant.penyiraman.jadwalSmartIrrigation}</dd>
-              </div>
-              <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-earth-soft">
-                  Catatan Lapangan
-                </dt>
-                <dd className="mt-1 text-[#F7F4EE]/85">{plant.penyiraman.catatanLapangan}</dd>
-              </div>
             </dl>
-          </section>
-        </div>
+          </div>
+        </section>
 
-        {/* QR Code Card for This Plant */}
-        <section className="mt-12">
+        <section className="mx-auto mt-16 max-w-7xl px-5 sm:px-8">
           <QrCodeCard
             path={`/potensi/taman-edukatif/${plant.slug}`}
             code={`${plant.id} • ${plant.kode}`}
@@ -194,23 +176,25 @@ export default async function DetailTanamanPage({
           />
         </section>
 
-        {/* Bottom Mobile-Friendly Nav */}
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-text-primary/12 pt-8">
+        <nav
+          aria-label="Navigasi tanaman"
+          className="mx-auto mt-10 flex max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-text-primary/12 px-5 pt-8 sm:px-8"
+        >
           <Link
             href="/potensi/taman-edukatif"
-            className="inline-flex items-center gap-2 text-sm font-medium text-text-muted hover:text-forest"
+            className="inline-flex items-center gap-2 text-sm font-medium text-text-muted transition-colors hover:text-forest"
           >
             <ArrowLeft className="h-4 w-4" />
-            <span>Kembali ke Taman Edukatif</span>
+            Taman Edukatif
           </Link>
           <Link
             href={`/potensi/taman-edukatif/${nextPlant.slug}`}
-            className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-sm font-medium text-[#F7F4EE] hover:bg-forest-deep"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-forest transition-colors hover:text-forest-deep"
           >
-            <span>Tanaman Berikutnya: {nextPlant.nama}</span>
+            Tanaman berikutnya: {nextPlant.nama}
             <ArrowRight className="h-4 w-4" />
           </Link>
-        </div>
+        </nav>
       </div>
     </div>
   );

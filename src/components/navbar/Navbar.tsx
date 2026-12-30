@@ -34,7 +34,11 @@ export function Navbar() {
   const overlayRef = useRef<HTMLDivElement>(null);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const isHeroTransparent = pathname === "/" && !scrolled && !menuOpen && !submenuOpen;
+  const hasImageHero =
+    pathname === "/" ||
+    pathname === "/profil-dusun" ||
+    pathname === "/potensi";
+  const isHeroTransparent = hasImageHero && !scrolled && !menuOpen && !submenuOpen;
 
   useEffect(() => {
     let lastScrolled = window.scrollY > 36;

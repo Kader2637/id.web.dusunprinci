@@ -22,7 +22,7 @@ export const profilData = {
     eyebrow: "PROFIL DUSUN",
     judul: "Princi, lebih dekat.",
     subjudul:
-      "Catatan geografis, sosial, dan kelembagaan yang disusun sebagai arsip terbuka bagi warga maupun pengunjung.",
+      "Potensi lokal, Taman Edukatif, dan kegiatan warga yang terdokumentasi dalam satu ruang informasi.",
     gambar: "/images/crop-intro.jpg",
   },
   sejarah: {

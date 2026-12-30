@@ -3,13 +3,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowUpRight, MapPin, QrCode } from "lucide-react";
 import { potensiList } from "@/data/potensi";
 import { createPageMetadata } from "@/lib/metadata";
-
-const categoryImages: Record<string, string> = {
-  "pertanian-perkebunan": "/images/potensi-pertanian.svg",
-  peternakan: "/images/potensi-peternakan.svg",
-  umkm: "/images/potensi-umkm.svg",
-  "potensi-lainnya": "/images/kegiatan-gotong-royong.svg",
-};
+import { valueOrFallback } from "@/lib/placeholders";
 
 export const metadata = createPageMetadata({
   title: "Potensi Dusun",
@@ -18,11 +12,6 @@ export const metadata = createPageMetadata({
   path: "/potensi",
   image: "/images/hero-dusun.jpg",
 });
-
-function displayValue(value: string, fallback: string) {
-  const normalized = value.trim();
-  return normalized.startsWith("[") && normalized.endsWith("]") ? fallback : value;
-}
 
 function SectionMarker({ number, label }: { number: string; label: string }) {
   return (
@@ -37,7 +26,7 @@ export default function PotensiPage() {
   const [featuredPotensi, ...otherPotensi] = potensiList;
 
   return (
-    <div className="pt-20 sm:pt-24">
+    <div>
       <section className="relative isolate min-h-[560px] overflow-hidden bg-forest-deep text-[#F7F4EE] sm:min-h-[68svh]">
         <Image
           src="/images/hero-dusun.jpg"
@@ -122,7 +111,7 @@ export default function PotensiPage() {
               </p>
               <p className="mt-5 inline-flex items-center gap-2 text-sm text-text-muted">
                 <MapPin className="h-4 w-4 shrink-0 text-forest" />
-                {displayValue(featuredPotensi.lokasi, "Lokasi belum diperbarui")}
+                {valueOrFallback(featuredPotensi.lokasi, "Lokasi belum diperbarui")}
               </p>
 
               <dl className="mt-7 border-t border-text-primary/15">
@@ -135,7 +124,7 @@ export default function PotensiPage() {
                       {info.label}
                     </dt>
                     <dd className="text-sm font-medium leading-relaxed text-text-primary">
-                      {displayValue(info.nilai, "Menunggu pembaruan data")}
+                      {valueOrFallback(info.nilai, "Menunggu pembaruan data")}
                     </dd>
                   </div>
                 ))}
@@ -199,7 +188,7 @@ export default function PotensiPage() {
                     className="relative flex h-full min-h-[350px] overflow-hidden rounded-[1.5rem] bg-forest-deep text-[#F7F4EE] md:min-h-[380px]"
                   >
                     <Image
-                      src={categoryImages[item.slug] ?? item.gambar}
+                      src={item.gambar}
                       alt=""
                       fill
                       sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 42vw"
