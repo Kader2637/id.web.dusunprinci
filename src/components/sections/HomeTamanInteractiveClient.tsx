@@ -126,7 +126,7 @@ export function HomeTamanInteractiveClient() {
       <div className="lg:col-span-7">
         <div className="grid grid-cols-12 gap-4 sm:gap-5 items-end">
           <div className="col-span-8">
-            <RevealMedia parallax className="aspect-[4/4.5] rounded-[28px]">
+            <RevealMedia className="aspect-[4/4.5] rounded-[28px]">
               <Image
                 src="/images/taman-edukatif.jpg"
                 alt="Kawasan Taman Edukatif Dusun Princi"

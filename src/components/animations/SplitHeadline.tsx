@@ -37,33 +37,35 @@ export function SplitHeadline({
 
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (prefersReducedMotion) {
-        gsap.set(targets, { yPercent: 0, opacity: 1, filter: "blur(0px)" });
+        gsap.set(targets, { yPercent: 0, opacity: 1 });
         return;
       }
 
-      const animConfig: gsap.TweenVars = {
-        yPercent: 0,
-        opacity: 1,
-        filter: "blur(0px)",
-        duration: 1.05,
-        stagger,
-        delay,
-        ease: "power3.out",
-      };
-
-      if (!triggerOnMount) {
-        animConfig.scrollTrigger = {
-          trigger: container,
-          start: "top 86%",
-          once: true,
-        };
-      }
-
-      gsap.fromTo(
+      const animation = gsap.fromTo(
         targets,
-        { yPercent: 108, opacity: 0, filter: "blur(6px)" },
-        animConfig
+        { yPercent: 108, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 1.05,
+          stagger,
+          delay,
+          ease: "power3.out",
+          paused: true,
+        }
       );
+
+      if (triggerOnMount) animation.play();
+
+      ScrollTrigger.create({
+        trigger: container,
+        start: "top 86%",
+        onEnter: () => {
+          if (!triggerOnMount || !animation.isActive()) animation.restart();
+        },
+        onEnterBack: () => animation.restart(),
+        onLeaveBack: () => animation.pause(0),
+      });
     },
     { scope: containerRef, dependencies: [text, triggerOnMount, delay, stagger] }
   );
@@ -80,7 +82,7 @@ export function SplitHeadline({
           className="inline-block overflow-hidden align-top pb-[0.06em] mr-[0.26em] last:mr-0"
           aria-hidden="true"
         >
-          <span data-word-inner className="inline-block will-change-transform">
+          <span data-word-inner className="inline-block">
             {word}
           </span>
         </span>

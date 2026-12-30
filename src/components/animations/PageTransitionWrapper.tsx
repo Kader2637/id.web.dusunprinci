@@ -57,12 +57,40 @@ export function PageTransitionWrapper({ children }: { children: React.ReactNode 
               scrollTrigger: {
                 trigger: group,
                 start: "top 88%",
-                once: true,
+                toggleActions: "play none restart reset",
               },
             }
           );
         });
       }
+
+      const sectionTargets = Array.from(
+        content.querySelectorAll<HTMLElement>("main section:not(.home-hero) > div.mx-auto")
+      ).filter(
+        (target) =>
+          !target.closest("article") && !target.querySelector("article, [data-animate-stagger]")
+      );
+      const articleTargets = Array.from(content.querySelectorAll<HTMLElement>("main article")).filter(
+        (target) => !target.closest("[data-stagger-item]") && !target.parentElement?.closest("article")
+      );
+
+      [...sectionTargets, ...articleTargets].forEach((target) => {
+        gsap.fromTo(
+          target,
+          { opacity: 0, y: 22 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: target,
+              start: "top 88%",
+              toggleActions: "play none restart reset",
+            },
+          }
+        );
+      });
     },
     { scope: contentRef, dependencies: [pathname] }
   );

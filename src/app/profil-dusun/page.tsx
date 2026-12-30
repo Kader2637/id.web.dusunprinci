@@ -199,7 +199,7 @@ export default function ProfilDusunPage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
-              <RevealMedia scaleOnScroll className="organic-mask-2 aspect-[16/11] shadow-md">
+              <RevealMedia className="organic-mask-2 aspect-[16/11] shadow-md">
                 <Image
                   src={profilData.lingkungan.gambar}
                   alt="Kondisi lingkungan hijau Dusun Princi"

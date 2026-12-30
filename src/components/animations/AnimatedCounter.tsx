@@ -36,7 +36,7 @@ export function AnimatedCounter({ target, suffix = "", className = "" }: Animate
         scrollTrigger: {
           trigger: el,
           start: "top 88%",
-          once: true,
+          toggleActions: "play none restart reset",
         },
         onUpdate: () => {
           setValue(Math.round(counter.val));

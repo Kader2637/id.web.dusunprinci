@@ -28,8 +28,6 @@ export function HomeIntroductionSection() {
           {/* Left Real Editorial Photograph (Zero SVG Clipart) */}
           <div className="lg:col-span-6">
             <RevealMedia
-              parallax
-              scaleOnScroll
               className="organic-mask-1 aspect-[4/4.2] w-full max-w-xl shadow-md"
             >
               <Image
